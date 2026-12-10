@@ -1,27 +1,40 @@
 """Builds dist/ for Cloudflare.
 
-site.json picks which folder is live:
-  "home"     -> https://durlin.app/
-  "products" -> https://durlin.app/products/
-Every folder in "previews" is also published at /preview/<name>/ (hidden from search),
-so you can compare options on the real domain. To switch, edit site.json and push.
+site.json:
+  "sites"    every site, each published at https://durlin.app/<key>/ (hidden from search)
+  "home"     the key shown at https://durlin.app/
+  "products" the key that /products redirects to (the studio site's "Product details" link)
+
+To swap a site, point a key at another folder in "sites", or point "home" or "products"
+at another key, then push.
 """
-import json, os, shutil, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 cfg = json.load(open('site.json', encoding='utf-8'))
+sites = cfg['sites']
+for key in ('home', 'products'):
+    if cfg[key] not in sites:
+        sys.exit(f'site.json: "{key}" is "{cfg[key]}", which is not in "sites"')
 bash = shutil.which('bash')
+BASE = 'https://durlin.app/'
 
 def build(folder):
     if bash and os.path.exists(os.path.join(folder, 'build.sh')):
-        subprocess.run([bash, os.path.join(folder, 'build.sh')], check=True)
+        # UTF-8 mode: Windows Python otherwise reads the pages as cp1252 and fails.
+        subprocess.run([bash, os.path.join(folder, 'build.sh')], check=True, env={**os.environ, 'PYTHONUTF8': '1'})
     if not os.path.exists(os.path.join(folder, 'index.html')):
         sys.exit(f'{folder} has no index.html')
 
-def copy_site(folder, dest):
+def copy_site(folder, dest, url):
     os.makedirs(dest, exist_ok=True)
-    shutil.copy(os.path.join(folder, 'index.html'), dest)
+    html = open(os.path.join(folder, 'index.html'), encoding='utf-8').read()
+    # Each copy names its own address, so share cards and canonicals match where it is served.
+    html = re.sub(r'(<link rel="canonical" href=")[^"]*', r'\g<1>' + url, html)
+    html = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\g<1>' + url, html)
+    html = re.sub(r'(<meta property="og:image" content=")[^"]*og\.png', r'\g<1>' + url + 'og.png', html)
+    open(os.path.join(dest, 'index.html'), 'w', encoding='utf-8', newline='').write(html)
     for extra in ('img', 'og.png'):
         src = os.path.join(folder, extra)
         if os.path.isdir(src):
@@ -30,28 +43,27 @@ def copy_site(folder, dest):
             shutil.copy(src, dest)
 
 shutil.rmtree('dist', ignore_errors=True)
-folders = list(dict.fromkeys([cfg['home'], cfg['products'], *cfg.get('previews', [])]))
-for f in folders:
-    build(f)
+for folder in dict.fromkeys(sites.values()):
+    build(folder)
 
-copy_site(cfg['home'], 'dist')
-copy_site(cfg['products'], 'dist/products')
+copy_site(sites[cfg['home']], 'dist', BASE)
+for key, folder in sites.items():
+    copy_site(folder, f'dist/{key}', f'{BASE}{key}/')
 
-links = []
-for f in cfg.get('previews', []):
-    name = os.path.basename(f)
-    copy_site(f, f'dist/preview/{name}')
-    tag = ' (live at /)' if f == cfg['home'] else ' (live at /products/)' if f == cfg['products'] else ''
-    links.append(f'<li><a href="/preview/{name}/">{name}</a>{tag}</li>')
+# The /siteN copies are options to compare, so search engines only index the home page.
+headers = open('_headers', encoding='utf-8').read().rstrip() + '\n'
+headers += ''.join(f'\n/{key}/*\n  X-Robots-Tag: noindex\n' for key in sites)
+open('dist/_headers', 'w', encoding='utf-8').write(headers)
 
-open('dist/preview/index.html', 'w', encoding='utf-8').write(
-    '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
-    '<title>Durlin previews</title><body style="font:18px/1.6 system-ui;padding:40px">'
-    '<h1>Site options</h1><ul>' + ''.join(links) + '</ul>'
-    '<p>Change site.json to choose what is live.</p>')
-shutil.copy('_headers', 'dist/_headers')
-open('dist/robots.txt', 'w').write('User-agent: *\nDisallow: /preview/\nSitemap: https://durlin.app/sitemap.xml\n')
+redirects = [f'/products /{cfg["products"]}/ 302', f'/products/* /{cfg["products"]}/ 302']
+for key, folder in sites.items():  # links shared before the switch to /siteN
+    redirects.append(f'/preview/{os.path.basename(folder)}/* /{key}/ 301')
+redirects.append('/preview/* / 302')
+open('dist/_redirects', 'w').write('\n'.join(redirects) + '\n')
+
+open('dist/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
 open('dist/sitemap.xml', 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-    '<url><loc>https://durlin.app/</loc></url><url><loc>https://durlin.app/products/</loc></url></urlset>\n')
-print(f"dist/ ready: home={cfg['home']}, products={cfg['products']}, {len(links)} previews")
+    f'<url><loc>{BASE}</loc></url></urlset>\n')
+print('dist/ ready: / = ' + cfg['home'] + ', /products -> ' + cfg['products'] + ', '
+      + ', '.join(f'/{k} = {v}' for k, v in sites.items()))

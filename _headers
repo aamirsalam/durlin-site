@@ -7,8 +7,6 @@
 
 /img/*
   Cache-Control: public, max-age=604800
-/products/img/*
+/:site/img/*
   Cache-Control: public, max-age=604800
 
-/preview/*
-  X-Robots-Tag: noindex

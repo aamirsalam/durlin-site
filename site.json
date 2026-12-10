@@ -1,14 +1,9 @@
 {
-  "home": "studio-site",
-  "products": "products-site",
-  "previews": [
-    "studio-site",
-    "products-site",
-    "products-site-v2",
-    "archive/durlin",
-    "archive/durlin-desk",
-    "archive/durlin-pro",
-    "archive/strata",
-    "archive/triostack"
-  ]
+  "home": "site1",
+  "products": "site2",
+  "sites": {
+    "site1": "studio-site",
+    "site2": "products-site",
+    "site3": "products-site-v2"
+  }
 }

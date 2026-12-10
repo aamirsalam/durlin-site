@@ -29,7 +29,7 @@ Handoff from a Claude app chat (Nov–Dec 2026). Claude Code reads this file aut
 | `marketing/` | Product marketing brief v4 (positioning, voice, learnings, changelog). |
 | `brand/` | Logo SVG and the WhatsApp forward image (`card.html` renders it at 1080×1350). |
 | `screenshots/` | Screenshots Aamir shared in the chat, date-prefixed: Pulse BI, ClassHQ and Aisle app screens and feedback on site drafts. |
-| `site.json` + `build.py` | Choose which folder is live at `/` and `/products/`; every option in `previews` is also published at `/preview/<name>/` (noindex). `python build.py` writes `dist/` (git-ignored). |
+| `site.json` + `build.py` | Each site has its own path: `/site1` studio-site, `/site2` products-site, `/site3` products-site-v2 (all noindex). `"home"` picks the key shown at `/`; `"products"` picks where `/products` redirects (the studio site's "Product details" link). Old `/preview/...` links redirect to the new paths. `python build.py` writes `dist/` (git-ignored). |
 | `products-site-v2/` | Dark-hero products site made in Claude Code (see its BRIEF.md). |
 | `archive/` | Earlier site drafts (durlin, durlin-desk, durlin-pro, strata, triostack). Reference only. |
 

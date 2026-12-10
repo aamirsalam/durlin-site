@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds index.html from page.html: inlines tokens.css, base.css, fonts, WhatsApp link and tick icon. Run from this folder.
 set -e; cd "$(dirname "$0")"
-python3 - <<'PY'
+PY=$(command -v python3 || command -v python)  # Windows installs only "python"
+"$PY" - <<'PY'
 import base64
 b=lambda p: base64.b64encode(open('fonts/'+p,'rb').read()).decode()
 s=open('page.html').read()
