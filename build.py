@@ -57,7 +57,8 @@ open('dist/_headers', 'w', encoding='utf-8').write(headers)
 
 redirects = [f'/products /{cfg["products"]}/ 302', f'/products/* /{cfg["products"]}/ 302']
 for key, folder in sites.items():  # links shared before the switch to /siteN
-    redirects.append(f'/preview/{os.path.basename(folder)}/* /{key}/ 301')
+    name = os.path.basename(folder)  # Cloudflare's /* needs at least one character, so the bare folder gets its own rule
+    redirects += [f'/preview/{name} /{key}/ 301', f'/preview/{name}/ /{key}/ 301', f'/preview/{name}/* /{key}/ 301']
 redirects.append('/preview/* / 302')
 open('dist/_redirects', 'w').write('\n'.join(redirects) + '\n')
 
