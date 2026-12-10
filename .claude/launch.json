@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "studio-site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8411", "--directory", "studio-site"],
+      "port": 8411
+    },
+    {
+      "name": "products-site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8412", "--directory", "products-site"],
+      "port": 8412
+    },
+    {
+      "name": "products-site-v2",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8413", "--directory", "products-site-v2"],
+      "port": 8413
+    }
+  ]
+}

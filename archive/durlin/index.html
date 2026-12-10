@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durlin</title>
+<meta name="description" content="Durlin is a small studio for useful software: AI tools, the cloud they run on, and the films that explain them.">
+<meta name="theme-color" content="#f1ebe2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpath%20d%3D%27M8%206%20H30%20A24%2024%200%200%201%2051.8%2020%20H8%20Z%27%20fill%3D%27%232f49ad%27/%3E%3Cpath%20d%3D%27M14%2023%20H52.96%20A24%2024%200%200%201%2052.96%2037%20H14%20Z%27%20fill%3D%27%23e8633c%27/%3E%3Cpath%20d%3D%27M8%2040%20H51.8%20A24%2024%200%200%201%2030%2054%20H8%20Z%27%20fill%3D%27%232f49ad%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a quiet paper page; a pixel pond fills the first screen, with fish swimming at three depths. Small mono notes in the corners, one large wordmark, then calm single-column sections. */
+:root {
+  --paper: #f1ebe2;
+  --ink: #23242c;
+  --muted: #74706a;
+  --blue: #2b45a8;
+  --coral: #d9552f;
+  --line: rgba(35, 36, 44, 0.13);
+
+  --fish-blue: #2f49ad;
+  --fish-coral: #e8633c;
+  --fish-dot: #a8381a;
+  --fish-pale: #d0d2e6;
+  --fish-fin: #bcc0e2;
+  --fish-eye: #1b1d30;
+
+  --font-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --gutter: clamp(16px, 3vw, 40px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12141c; --ink: #ece6dc; --muted: #9a958e; --blue: #8fa2f0; --coral: #f08a66; --line: rgba(236, 230, 220, 0.13);
+    --fish-blue: #5b72d6; --fish-coral: #ea7350; --fish-dot: #b44a2c; --fish-pale: #252a45; --fish-fin: #363d6a; --fish-eye: #0b0c12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12141c; --ink: #ece6dc; --muted: #9a958e; --blue: #8fa2f0; --coral: #f08a66; --line: rgba(236, 230, 220, 0.13);
+  --fish-blue: #5b72d6; --fish-coral: #ea7350; --fish-dot: #b44a2c; --fish-pale: #252a45; --fish-fin: #363d6a; --fish-eye: #0b0c12;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-padding-top: 24px; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-sans); font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+canvas { display: block; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; touch-action: manipulation; }
+button { font: inherit; color: inherit; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+main:focus { outline: none; }
+::selection { background: var(--blue); color: var(--paper); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: fixed; left: 12px; top: 12px; z-index: 50; padding: 8px 12px; background: var(--ink); color: var(--paper); border-radius: 6px; transform: translateY(-160%); transition: transform 200ms var(--ease-out); }
+.skip:focus-visible { transform: none; }
+
+.mono { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; letter-spacing: 0.01em; }
+.muted { color: var(--muted); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ---------- Top bar ---------- */
+.top { position: absolute; inset: 0 0 auto 0; z-index: 10; }
+.top .wrap { max-width: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-top: 22px; }
+.brand { display: flex; gap: 12px; align-items: flex-start; text-decoration: none; }
+.brand-mark { width: 22px; height: 22px; margin-top: 0; flex: none; }
+.brand-mark path { fill: var(--fish-blue); }
+.brand-mark path.c { fill: var(--fish-coral); }
+.brand-text { display: grid; }
+.brand-text b { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.nav { display: flex; align-items: center; gap: 4px; }
+.nav a { text-decoration: none; padding: 6px 10px; border-radius: 6px; color: var(--muted); transition: color 160ms ease; }
+.nav a[aria-current="page"] { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .nav a:hover { color: var(--ink); } }
+.theme-btn {
+  width: 36px; height: 36px; display: grid; place-items: center; border: 0; background: none; border-radius: 50%;
+  color: var(--muted); cursor: pointer; transition: color 160ms ease, transform 160ms var(--ease-out);
+}
+.theme-btn:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) { .theme-btn:hover { color: var(--ink); } }
+.theme-btn svg { width: 16px; height: 16px; }
+.theme-btn .sun { display: none; }
+:root[data-theme="dark"] .theme-btn .sun { display: block; }
+:root[data-theme="dark"] .theme-btn .moon { display: none; }
+
+/* ---------- Views ---------- */
+.view { transition: opacity 220ms var(--ease-out); }
+.view[hidden] { display: none; }
+.view.is-leaving { opacity: 0; transition-duration: 160ms; }
+.view.is-entering { opacity: 0; transition: none; }
+
+html.motion [data-reveal] { opacity: 0; transform: translateY(10px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(var(--d, 0) * 1ms); }
+html.motion [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ---------- Pond hero ---------- */
+.pond { position: relative; min-height: min(880px, 94svh); overflow: hidden; }
+.pond canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pond-intro {
+  position: absolute; z-index: 2; right: var(--gutter); top: clamp(88px, 13vh, 130px);
+  width: min(420px, calc(100% - 2 * var(--gutter))); text-align: right; display: grid; gap: 14px;
+}
+.pond-intro h1 { margin: 0; font-size: clamp(19px, 1.7vw, 23px); font-weight: 500; line-height: 1.3; color: var(--blue); text-wrap: balance; }
+.pond-intro p { margin: 0; }
+.links { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+.links a { text-decoration: underline; text-decoration-color: var(--line); transition: text-decoration-color 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .links a:hover { text-decoration-color: currentColor; } }
+.wordmark {
+  position: absolute; z-index: 2; right: calc(var(--gutter) - 0.04em); bottom: calc(var(--gutter) - 0.18em); margin: 0;
+  font-weight: 500; font-size: clamp(5.5rem, 17vw, 15rem); line-height: 1; letter-spacing: -0.045em; color: var(--blue);
+  pointer-events: none; user-select: none;
+}
+.pond-foot { position: absolute; z-index: 2; left: var(--gutter); bottom: 22px; display: flex; gap: 18px; align-items: center; }
+.pond-foot b { font-weight: 400; color: var(--muted); }
+.text-btn { border: 0; background: none; padding: 6px 0; cursor: pointer; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .text-btn:hover { text-decoration-color: currentColor; } }
+.pond-hint { position: absolute; z-index: 2; left: var(--gutter); top: clamp(88px, 13vh, 130px); max-width: 26ch; }
+
+/* ---------- Sections ---------- */
+.section { padding: clamp(80px, 10vw, 140px) 0; border-top: 1px solid var(--line); }
+.label { display: flex; gap: 12px; margin: 0 0 40px; }
+.label span:first-child { color: var(--blue); }
+.lede { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.25; font-weight: 500; letter-spacing: -0.015em; margin: 0 0 56px; max-width: 26ch; text-wrap: balance; }
+.lede em { font-style: normal; color: var(--blue); }
+
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); }
+.service { display: grid; gap: 14px; align-content: start; }
+.service h3, .entry h2, .person h2 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+.service h3 { font-size: 20px; }
+.service p { margin: 0; color: var(--muted); max-width: 34ch; }
+.glyph { width: 60px; height: 48px; image-rendering: pixelated; }
+
+.index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.index a {
+  display: grid; grid-template-columns: 48px 1.1fr 2fr auto; gap: 20px; align-items: baseline;
+  padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none;
+}
+.index .name { font-weight: 600; font-size: 20px; letter-spacing: -0.01em; }
+.index .what { color: var(--muted); }
+.index .go { color: var(--muted); transition: transform 200ms var(--ease-out), color 160ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .index a:hover .go { transform: translateX(4px); color: var(--blue); }
+  .index a:hover .name { color: var(--blue); }
+}
+.index .name { transition: color 160ms ease; }
+.more { margin-top: 28px; display: inline-block; }
+
+.contact { display: grid; gap: 22px; }
+.contact h2 { margin: 0; font-size: clamp(30px, 4.4vw, 56px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; max-width: 18ch; }
+.contact h2 em { font-style: normal; color: var(--blue); }
+.contact-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.email { font-family: var(--font-mono); font-size: 15px; }
+.pill {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: none; cursor: pointer; font-size: 15px;
+  transition: border-color 160ms ease, transform 160ms var(--ease-out);
+}
+.pill:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .pill:hover { border-color: var(--ink); } }
+
+.footer { border-top: 1px solid var(--line); padding: 28px 0 40px; }
+.footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- Inner pages ---------- */
+.page-head { padding: clamp(130px, 18vh, 190px) 0 clamp(56px, 7vw, 96px); }
+.page-head h1 { margin: 16px 0 18px; font-size: clamp(40px, 6.4vw, 84px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
+.page-head h1 em { font-style: normal; color: var(--blue); }
+.page-head p { margin: 0; max-width: 52ch; color: var(--muted); font-size: 18px; }
+
+.entry { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 5vw, 80px); padding: clamp(56px, 7vw, 96px) 0; border-top: 1px solid var(--line); }
+.entry-art { aspect-ratio: 5 / 4; border-radius: 14px; background: color-mix(in srgb, var(--ink) 4%, transparent); display: grid; place-items: center; }
+.entry-art canvas { width: 46%; height: auto; aspect-ratio: 10 / 8; image-rendering: pixelated; }
+.entry-body { display: grid; gap: 18px; align-content: start; }
+.entry h2 { font-size: clamp(30px, 3.4vw, 42px); letter-spacing: -0.025em; }
+.entry .one { margin: 0; font-size: 20px; color: var(--blue); line-height: 1.35; max-width: 34ch; }
+.entry p { margin: 0; max-width: 56ch; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 6px; }
+.facts ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+
+.people { display: grid; gap: 0; }
+.person { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 5vw, 80px); padding: clamp(48px, 6vw, 80px) 0; border-top: 1px solid var(--line); align-items: start; }
+.tank { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.tank canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tank span { position: absolute; left: 14px; bottom: 10px; }
+.person-body { display: grid; gap: 14px; }
+.person h2 { font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; font-weight: 500; line-height: 1.05; }
+.role { margin: 0; color: var(--blue); font-size: 18px; }
+.person p { margin: 0; max-width: 54ch; }
+.cares { display: flex; flex-wrap: wrap; gap: 6px 16px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .services { grid-template-columns: 1fr; }
+  .entry, .person { grid-template-columns: 1fr; }
+  .index a { grid-template-columns: 36px 1fr auto; }
+  .index .what { grid-column: 2 / 3; grid-row: 2; }
+  .index .go { grid-row: 1; grid-column: 3; }
+  .pond-hint { display: none; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .top .wrap { flex-direction: column; gap: 10px; }
+  .nav { margin-left: -10px; }
+  .pond-intro { top: 128px; text-align: left; left: var(--gutter); right: auto; }
+  .links { justify-content: flex-start; }
+  .facts { grid-template-columns: 1fr; }
+  .wordmark { font-size: 27vw; }
+  .pond-foot { bottom: calc(var(--gutter) + 29vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.motion [data-reveal] { transform: none; }
+  .index .go { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Durlin home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 6 H30 A24 24 0 0 1 51.8 20 H8 Z"/><path class="c" d="M14 23 H52.96 A24 24 0 0 1 52.96 37 H14 Z"/><path d="M8 40 H51.8 A24 24 0 0 1 30 54 H8 Z"/></svg>
+      <span class="brand-text"><b translate="no">Durlin</b><span class="mono muted">software and motion studio</span></span>
+    </a>
+    <nav class="nav mono" aria-label="Primary">
+      <a href="#home" data-route="home">home</a>
+      <a href="#work" data-route="work">work</a>
+      <a href="#team" data-route="team">team</a>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to dark theme">
+        <svg class="moon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        <svg class="sun" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ===================== HOME ===================== -->
+<div class="view" id="view-home" data-view="home">
+  <section class="pond" aria-labelledby="intro-title">
+    <canvas id="pond" aria-hidden="true"></canvas>
+    <p class="pond-hint mono muted">three depths of water,<br>one small studio</p>
+    <div class="pond-intro">
+      <h1 id="intro-title">A small studio for useful software.</h1>
+      <p class="mono">We build AI tools, the cloud they run on,<br>and the films that explain them.<br>Three people in Kochi, working with<br>a few good clients at a time.</p>
+      <p class="links mono"><a href="#work">work</a> / <a href="#team">team</a> / <a href="#contact" data-goto-contact>email</a></p>
+    </div>
+    <p class="wordmark" translate="no" aria-hidden="true">Durlin</p>
+    <div class="pond-foot mono">
+      <span><b>fish</b> <span id="fishCount" class="tnum">09</span></span>
+      <span><b>depths</b> 03</span>
+      <button class="text-btn mono" type="button" id="pauseBtn" aria-pressed="false">pause</button>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what-title">
+    <div class="wrap">
+      <p class="label mono"><span>01</span><span class="muted">what we do</span></p>
+      <h2 class="lede" id="what-title" data-reveal>Three layers of one job: <em>the software, the systems under it, and the story around it.</em></h2>
+      <div class="services">
+        <div class="service" data-reveal>
+          <canvas class="glyph" data-glyph="prompt" aria-hidden="true"></canvas>
+          <h3>Software</h3>
+          <p>AI assistants and tools that answer from your own data, with sources you can check.</p>
+        </div>
+        <div class="service" data-reveal style="--d:80">
+          <canvas class="glyph" data-glyph="stack" aria-hidden="true"></canvas>
+          <h3>Systems</h3>
+          <p>Cloud infrastructure on AWS, written as code and kept quietly running.</p>
+        </div>
+        <div class="service" data-reveal style="--d:160">
+          <canvas class="glyph" data-glyph="play" aria-hidden="true"></canvas>
+          <h3>Motion</h3>
+          <p>Product films and animation that make complicated things easy to follow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-title">
+    <div class="wrap">
+      <p class="label mono"><span>02</span><span class="muted">products and services</span></p>
+      <h2 class="sr-only" id="work-title">Products and services</h2>
+      <ul class="index" data-reveal>
+        <li><a href="#work" data-target="aisle"><span class="mono muted">01</span><span class="name" translate="no">Aisle</span><span class="what">A shopping assistant for a retail client</span><span class="go mono" aria-hidden="true">→</span></a></li>
+        <li><a href="#work" data-target="pulse"><span class="mono muted">02</span><span class="name" translate="no">Pulse</span><span class="what">A dashboard for seeing the whole business at once</span><span class="go mono" aria-hidden="true">→</span></a></li>
+        <li><a href="#work" data-target="keyline"><span class="mono muted">03</span><span class="name" translate="no">Keyline</span><span class="what">An After Effects plugin that fills templates with data</span><span class="go mono" aria-hidden="true">→</span></a></li>
+        <li><a href="#work" data-target="groundwork"><span class="mono muted">04</span><span class="name" translate="no">Groundwork</span><span class="what">Cloud setup and deployment pipelines</span><span class="go mono" aria-hidden="true">→</span></a></li>
+      </ul>
+      <a class="more mono" href="#work">see all →</a>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== WORK ===================== -->
+<div class="view" id="view-work" data-view="work" hidden>
+  <section class="wrap page-head">
+    <p class="mono muted">work</p>
+    <h1>Four things <em>we’ve made.</em></h1>
+    <p>Each one sits on a different layer. Some are products, some are the plumbing behind them.</p>
+  </section>
+
+  <div class="wrap">
+    <article class="entry" id="aisle" aria-labelledby="aisle-t">
+      <div class="entry-art" data-reveal><canvas data-glyph="chat" aria-hidden="true"></canvas></div>
+      <div class="entry-body" data-reveal style="--d:80">
+        <span class="mono muted">01 · software · retail</span>
+        <h2 id="aisle-t" translate="no">Aisle</h2>
+        <p class="one">A shopping assistant that answers from the shop’s own records.</p>
+        <p>Built for a retail client, Aisle reads the catalogue, stock levels, return policies and order history, then answers customers in plain language. Every answer links back to where it came from.</p>
+        <div class="facts mono">
+          <div><span class="muted">what we did</span><ul><li>Retrieval and search</li><li>Assistant design</li><li>Hand-off to staff</li></ul></div>
+          <div><span class="muted">with</span><ul><li>RAG</li><li>Vector search</li><li>Python</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="entry" id="pulse" aria-labelledby="pulse-t">
+      <div class="entry-art" data-reveal><canvas data-glyph="bars" aria-hidden="true"></canvas></div>
+      <div class="entry-body" data-reveal style="--d:80">
+        <span class="mono muted">02 · software · analytics</span>
+        <h2 id="pulse-t" translate="no">Pulse</h2>
+        <p class="one">The whole business on one calm screen.</p>
+        <p>Pulse brings sales, operations and finance data into one place, so the people running the business can see how things stand without waiting for a weekly spreadsheet.</p>
+        <div class="facts mono">
+          <div><span class="muted">what we did</span><ul><li>Data model</li><li>Dashboards</li><li>Scheduled reports</li></ul></div>
+          <div><span class="muted">with</span><ul><li>SQL</li><li>Data pipelines</li><li>Python</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="entry" id="keyline" aria-labelledby="keyline-t">
+      <div class="entry-art" data-reveal><canvas data-glyph="keys" aria-hidden="true"></canvas></div>
+      <div class="entry-body" data-reveal style="--d:80">
+        <span class="mono muted">03 · motion · tooling</span>
+        <h2 id="keyline-t" translate="no">Keyline</h2>
+        <p class="one">Animated templates that fill themselves in.</p>
+        <p>Keyline is an Adobe After Effects plugin integration. It connects compositions to outside data, so a team can make hundreds of versions of an animation from one master file.</p>
+        <div class="facts mono">
+          <div><span class="muted">what we did</span><ul><li>Plugin development</li><li>Template system</li><li>Batch rendering</li></ul></div>
+          <div><span class="muted">with</span><ul><li>After Effects</li><li>ExtendScript</li><li>CEP panels</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="entry" id="groundwork" aria-labelledby="groundwork-t">
+      <div class="entry-art" data-reveal><canvas data-glyph="stack" aria-hidden="true"></canvas></div>
+      <div class="entry-body" data-reveal style="--d:80">
+        <span class="mono muted">04 · systems · cloud</span>
+        <h2 id="groundwork-t" translate="no">Groundwork</h2>
+        <p class="one">Infrastructure you can read, review and rebuild.</p>
+        <p>Groundwork is how we set up the cloud: AWS environments written as code, deployment pipelines with checks along the way, and monitoring that tells you about problems before your customers do.</p>
+        <div class="facts mono">
+          <div><span class="muted">what we did</span><ul><li>Cloud architecture</li><li>CI/CD pipelines</li><li>Monitoring</li></ul></div>
+          <div><span class="muted">with</span><ul><li>AWS</li><li>Terraform</li><li>GitHub Actions</li></ul></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+
+<!-- ===================== TEAM ===================== -->
+<div class="view" id="view-team" data-view="team" hidden>
+  <section class="wrap page-head">
+    <p class="mono muted">team</p>
+    <h1>Three of us, <em>one for each layer.</em></h1>
+    <p>Each of us looks after one part of the work. Most projects need all three, so you get all three from the first conversation.</p>
+  </section>
+
+  <div class="wrap people">
+    <article class="person" aria-labelledby="p1">
+      <div class="tank" data-reveal><canvas data-tank="blue" aria-hidden="true"></canvas><span class="mono muted">systems</span></div>
+      <div class="person-body" data-reveal style="--d:80">
+        <h2 id="p1">Aamir Salam</h2>
+        <p class="role">AI platform</p>
+        <p>Aamir builds the ground the software stands on: cloud infrastructure, deployment pipelines and the monitoring that keeps things running. He has spent years running SaaS systems on AWS and likes infrastructure that nobody has to think about.</p>
+        <div class="cares mono muted"><span>AWS</span><span>Terraform</span><span>CI/CD</span><span>Model serving</span></div>
+      </div>
+    </article>
+    <article class="person" aria-labelledby="p2">
+      <div class="tank" data-reveal><canvas data-tank="coral" aria-hidden="true"></canvas><span class="mono muted">software</span></div>
+      <div class="person-body" data-reveal style="--d:80">
+        <h2 id="p2">Nikhil Kumar</h2>
+        <p class="role">AI software</p>
+        <p>Nikhil builds the software itself: retrieval systems, assistants and the applications around them. He cares most about answers that can be traced back to a source.</p>
+        <div class="cares mono muted"><span>RAG</span><span>Agents</span><span>Python</span><span>Evaluation</span></div>
+      </div>
+    </article>
+    <article class="person" aria-labelledby="p3">
+      <div class="tank" data-reveal><canvas data-tank="calico" aria-hidden="true"></canvas><span class="mono muted">motion</span></div>
+      <div class="person-body" data-reveal style="--d:80">
+        <h2 id="p3">Bobby George</h2>
+        <p class="role">Motion &amp; creative production</p>
+        <p>Bobby makes things move. He directs product films and animation, and builds After Effects tools that take the repetitive work out of production.</p>
+        <div class="cares mono muted"><span>After Effects</span><span>Product films</span><span>Brand motion</span><span>Plugins</span></div>
+      </div>
+    </article>
+  </div>
+</div>
+
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact">
+    <p class="label mono" style="margin:0"><span>03</span><span class="muted">contact</span></p>
+    <h2 id="contact-title" data-reveal>Have something in mind? <em>Write to us.</em></h2>
+    <div class="contact-row" data-reveal style="--d:80">
+      <span class="email" id="email">hello@durlin.studio</span>
+      <button class="pill" type="button" id="copyBtn">Copy Email</button>
+      <span class="mono muted" id="copyStatus" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap mono muted">
+    <span>© 2026 <span translate="no">Durlin</span> · Kochi, India</span>
+    <span><span id="clock" class="tnum">--:--</span> local time</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  let reduce = rm.matches;
+  if (!reduce) root.classList.add('motion');
+  rm.addEventListener?.('change', e => { reduce = e.matches; root.classList.toggle('motion', !reduce); syncRunning(); });
+
+  /* ---------- Theme ---------- */
+  const themeBtn = $('#themeBtn');
+  const store = { get() { try { return localStorage.getItem('durlin-theme'); } catch (_) { return null; } }, set(v) { try { localStorage.setItem('durlin-theme', v); } catch (_) {} } };
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  let palette = {};
+  function currentTheme() { return root.dataset.theme || (systemDark.matches ? 'dark' : 'light'); }
+  function readPalette() {
+    const cs = getComputedStyle(root);
+    const g = n => cs.getPropertyValue(n).trim();
+    palette = { blue: g('--fish-blue'), coral: g('--fish-coral'), dot: g('--fish-dot'), pale: g('--fish-pale'), fin: g('--fish-fin'), eye: g('--fish-eye'), line: g('--line'), ink: g('--ink') };
+  }
+  function applyTheme(t, save) {
+    root.dataset.theme = t;
+    if (save) store.set(t);
+    themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    readPalette(); drawGlyphs(); ponds.forEach(p => p.draw());
+  }
+  themeBtn.addEventListener('click', () => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true));
+
+  /* ---------- Pixel glyphs ---------- */
+  const GLYPHS = {
+    prompt: ['..........', '.b........', '..b.......', '...b......', '..b.......', '.b...cccc.', '..........', '..........'],
+    stack:  ['.bbbbbbbb.', '.bppppcpb.', '.bbbbbbbb.', '..........', '.bbbbbbbb.', '.bppppcpb.', '.bbbbbbbb.', '..........'],
+    play:   ['.b........', '.bbb......', '.bpbbb....', '.bpppbbc..', '.bpbbb....', '.bbb......', '.b........', '..........'],
+    chat:   ['..........', '.bbbbbbbb.', '.bppppppb.', '.bpcccppb.', '.bppppppb.', '.bbbbbbbb.', '..bb......', '..b.......'],
+    bars:   ['.........c', '.......b.c', '.....b.b.c', '...b.b.b.c', '.b.b.b.b.c', '.b.b.b.b.c', 'pppppppppp', '..........'],
+    keys:   ['..........', '..c....b..', '.ccc..bbb.', 'pppppppppp', '.ccc..bbb.', '..c....b..', '..........', '..........']
+  };
+  function drawGlyphs() {
+    $$('canvas[data-glyph]').forEach(cv => {
+      const rows = GLYPHS[cv.dataset.glyph]; if (!rows) return;
+      const cols = rows[0].length, cell = 12, gap = 2;
+      cv.width = cols * cell; cv.height = rows.length * cell;
+      const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height);
+      const map = { b: palette.blue, c: palette.coral, p: palette.pale };
+      rows.forEach((r, y) => [...r].forEach((ch, x) => { if (map[ch]) { g.fillStyle = map[ch]; g.fillRect(x * cell + gap / 2, y * cell + gap / 2, cell - gap, cell - gap); } }));
+    });
+  }
+
+  /* ---------- Pixel pond engine ---------- */
+  const EMPTY = 0, BLUE = 1, CORAL = 2, PALE = 3, FIN = 4, EYE = 5;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const angDiff = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+
+  class Pond {
+    constructor(canvas, opts) {
+      this.cv = canvas; this.ctx = canvas.getContext('2d');
+      this.opts = opts; this.zones = []; this.fish = []; this.ripples = []; this.bubbles = [];
+      this.pointer = { x: -99, y: -99, on: false };
+      this.visible = true;
+      this.resize(true);
+    }
+    resize(spawn) {
+      const r = this.cv.getBoundingClientRect();
+      if (!r.width) return false;
+      this.w = r.width; this.h = r.height;
+      this.cell = this.opts.cell(this.w);
+      this.cols = Math.ceil(this.w / this.cell); this.rows = Math.ceil(this.h / this.cell);
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.cv.width = Math.round(this.w * this.dpr); this.cv.height = Math.round(this.h * this.dpr);
+      this.zones = (this.opts.avoid ? this.opts.avoid() : []).map(el => { const b = el.getBoundingClientRect(); return { x0: (b.left - r.left) / this.cell - 2, x1: (b.right - r.left) / this.cell + 2, y0: (b.top - r.top) / this.cell - 2, y1: (b.bottom - r.top) / this.cell + 2 }; }).filter(z => z.x1 > z.x0);
+      this.grid = new Uint8Array(this.cols * this.rows);
+      this.depth = new Uint8Array(this.cols * this.rows);
+      if (spawn || !this.fish.length) { this.spawn(); for (let i = 0; i < 260; i++) this.step(true); }
+      this.draw();
+      return true;
+    }
+    spawn() {
+      this.fish = [];
+      const small = this.cols < 70 ? 0.72 : 1;
+      this.opts.school(this.cols).forEach((spec, i) => {
+        const depth = spec.depth;
+        const len = spec.len ? spec.len * (this.opts.lenScale || 1) : (depth === 0 ? rand(7, 10) : depth === 1 ? rand(10, 14) : rand(15, 21)) * small;
+        const patches = [];
+        const n = spec.type === 'calico' ? 4 : 2 + Math.floor(Math.random() * 2);
+        for (let k = 0; k < n; k++) patches.push({ t: rand(0.18, 0.72), s: rand(-0.6, 0.6), r: rand(0.22, 0.38) });
+        this.fish.push({
+          id: i, type: spec.type, depth, len, w: len * 0.115 + 0.55,
+          x: rand(2, this.cols - 2), y: rand(2, this.rows - 2), a: rand(0, Math.PI * 2),
+          speed: (depth === 0 ? 0.05 : depth === 1 ? 0.075 : 0.1) * (spec.speed || 1),
+          boost: 1, turn: 0, turnTarget: 0, turnT: 0, phase: rand(0, 6.28), trail: [], patches
+        });
+      });
+    }
+    step() {
+      const { cols, rows, pointer } = this;
+      const m = this.opts.margin ?? 5;
+      for (const f of this.fish) {
+        if (--f.turnT <= 0) { f.turnTarget = rand(-0.022, 0.022); f.turnT = rand(60, 200); }
+        f.turn += (f.turnTarget - f.turn) * 0.05;
+        f.a += f.turn;
+        if (f.x < -m || f.x > cols + m || f.y < -m || f.y > rows + m) {
+          f.a += angDiff(f.a, Math.atan2(rows / 2 - f.y, cols / 2 - f.x)) * 0.06;
+        }
+        for (const z of this.zones) {
+          if (f.depth > 0 && f.x > z.x0 && f.x < z.x1 && f.y > z.y0 && f.y < z.y1) {
+            f.a += angDiff(f.a, Math.atan2(f.y - (z.y0 + z.y1) / 2, f.x - (z.x0 + z.x1) / 2)) * 0.09;
+          }
+        }
+        if (pointer.on && f.depth > 0) {
+          const dx = f.x - pointer.x, dy = f.y - pointer.y, d = Math.hypot(dx, dy);
+          if (d < 9) { f.a += angDiff(f.a, Math.atan2(dy, dx)) * 0.1; f.boost = Math.min(2.2, f.boost + 0.08); }
+        }
+        f.boost += (1 - f.boost) * 0.02;
+        const v = f.speed * f.boost;
+        f.x += Math.cos(f.a) * v; f.y += Math.sin(f.a) * v;
+        f.phase += v * 2.4;
+        const last = f.trail[0];
+        if (!last || Math.hypot(last.x - f.x, last.y - f.y) > 0.35) {
+          f.trail.unshift({ x: f.x, y: f.y });
+          const cap = Math.ceil(f.len / 0.35) + 4;
+          if (f.trail.length > cap) f.trail.length = cap;
+        }
+        if (f.depth === 2 && Math.random() < 0.012 && f.trail.length > 10) {
+          const tp = f.trail[f.trail.length - 1];
+          this.bubbles.push({ x: tp.x + rand(-1, 1), y: tp.y + rand(-1, 1), life: 1 });
+        }
+      }
+      for (const b of this.bubbles) { b.life -= 0.012; b.y -= 0.01; }
+      this.bubbles = this.bubbles.filter(b => b.life > 0);
+      for (const r of this.ripples) { r.r += 0.32; r.life -= 0.022; }
+      this.ripples = this.ripples.filter(r => r.life > 0);
+    }
+    width(f, t) {
+      if (t > 0.86) return 0.4 + f.w * 0.55 * ((t - 0.86) / 0.14);
+      return Math.max(0.4, f.w * Math.sin(Math.PI * Math.min(1, Math.pow(t * 0.9 + 0.1, 0.62))));
+    }
+    color(f, t, s) {
+      if (t > 0.86) return FIN;
+      if (f.depth === 0) return PALE;
+      let base = f.type === 'coral' ? CORAL : BLUE;
+      const alt = base === CORAL ? BLUE : CORAL;
+      if (t > 0.1) for (const p of f.patches) {
+        if (Math.hypot((t - p.t) * 2.4, (s - p.s) * 0.55) < p.r) return alt;
+      }
+      return base;
+    }
+    stamp() {
+      const { cols, rows, grid, depth } = this;
+      grid.fill(0); depth.fill(0);
+      const order = [...this.fish].sort((a, b) => a.depth - b.depth);
+      const put = (x, y, code, d) => { x = Math.floor(x); y = Math.floor(y); if (x < 0 || y < 0 || x >= cols || y >= rows) return; const i = y * cols + x; grid[i] = code; depth[i] = d; };
+      for (const f of order) {
+        const tr = f.trail; if (tr.length < 4) continue;
+        const n = Math.max(4, Math.round(f.len / 0.7));
+        const pts = [];
+        for (let i = 0; i < n; i++) {
+          const k = Math.min(tr.length - 1, i * 2);
+          const p = tr[k], q = tr[Math.min(tr.length - 1, k + 1)];
+          let dx = p.x - q.x, dy = p.y - q.y; const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
+          const t = i / (n - 1);
+          const nx = -dy, ny = dx;
+          const wig = reduce ? 0 : Math.sin(f.phase - t * 5.2) * f.len * 0.04 * Math.pow(t, 1.3);
+          pts.push({ x: p.x + nx * wig, y: p.y + ny * wig, nx, ny, t });
+        }
+        for (const p of pts) {
+          const r = this.width(f, p.t);
+          const x0 = Math.floor(p.x - r - 1), x1 = Math.ceil(p.x + r + 1), y0 = Math.floor(p.y - r - 1), y1 = Math.ceil(p.y + r + 1);
+          for (let cy = y0; cy <= y1; cy++) for (let cx = x0; cx <= x1; cx++) {
+            const ox = cx + 0.5 - p.x, oy = cy + 0.5 - p.y;
+            if (ox * ox + oy * oy > (r + 0.12) * (r + 0.12)) continue;
+            const s = (ox * p.nx + oy * p.ny) / Math.max(r, 0.5);
+            put(cx, cy, this.color(f, p.t, s), f.depth);
+          }
+        }
+        const fp = pts[Math.round(n * 0.24)];
+        if (fp && f.depth > 0) {
+          const r = this.width(f, fp.t);
+          for (const side of [-1, 1]) {
+            const bx = fp.x + fp.nx * side * (r + 0.9), by = fp.y + fp.ny * side * (r + 0.9);
+            put(bx, by, FIN, f.depth);
+            const back = pts[Math.round(n * 0.3)];
+            put(bx + (back.x - fp.x), by + (back.y - fp.y) + 0, FIN, f.depth);
+          }
+        }
+        const ep = pts[1];
+        if (ep && f.depth > 0) {
+          const r = this.width(f, ep.t) * 0.55;
+          put(ep.x + ep.nx * r, ep.y + ep.ny * r, EYE, f.depth);
+          put(ep.x - ep.nx * r, ep.y - ep.ny * r, EYE, f.depth);
+        }
+      }
+    }
+    draw() {
+      if (!this.grid) return;
+      this.stamp();
+      const { ctx, cols, rows, grid, depth, cell, dpr } = this;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, this.w, this.h);
+      const gap = cell > 10 ? 1.6 : 1.2, sz = cell - gap;
+      const col = [null, palette.blue, palette.coral, palette.pale, palette.fin, palette.eye];
+      const alpha = [0.75, 0.9, 1];
+      let lastFill = '';
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const i = y * cols + x, c = grid[i]; if (!c) continue;
+        ctx.globalAlpha = alpha[depth[i]];
+        if (col[c] !== lastFill) { ctx.fillStyle = col[c]; lastFill = col[c]; }
+        ctx.fillRect(x * cell + gap / 2, y * cell + gap / 2, sz, sz);
+        if (c === CORAL && depth[i] === 2 && cell > 9) {
+          ctx.fillStyle = palette.dot; ctx.fillRect(x * cell + cell / 2 - 1, y * cell + cell / 2 - 1, 2, 2); lastFill = palette.dot;
+        }
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = palette.fin;
+      for (const b of this.bubbles) { ctx.globalAlpha = b.life * 0.8; ctx.fillRect(b.x * cell, b.y * cell, Math.max(2, cell * 0.22), Math.max(2, cell * 0.22)); }
+      ctx.strokeStyle = palette.blue; ctx.lineWidth = 1;
+      for (const r of this.ripples) {
+        ctx.globalAlpha = r.life * 0.45;
+        const steps = Math.max(12, Math.round(r.r * 6));
+        const seen = new Set();
+        for (let k = 0; k < steps; k++) {
+          const ang = k / steps * Math.PI * 2;
+          const cx = Math.floor(r.x + Math.cos(ang) * r.r), cy = Math.floor(r.y + Math.sin(ang) * r.r);
+          const key = cx + ',' + cy; if (seen.has(key)) continue; seen.add(key);
+          ctx.strokeRect(cx * cell + gap / 2 + 0.5, cy * cell + gap / 2 + 0.5, sz - 1, sz - 1);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    setPointer(clientX, clientY, on) {
+      const r = this.cv.getBoundingClientRect();
+      const x = (clientX - r.left) / this.cell, y = (clientY - r.top) / this.cell;
+      this.pointer.on = on && x >= 0 && y >= 0 && x <= this.cols && y <= this.rows;
+      this.pointer.x = x; this.pointer.y = y;
+    }
+  }
+
+  readPalette();
+  const ponds = [];
+  const heroCv = $('#pond');
+  const hero = new Pond(heroCv, {
+    cell: w => (w < 600 ? 9 : w < 1100 ? 11 : 12),
+    avoid: () => $$('.pond-intro, .pond-hint, .brand, .nav, .pond-foot'),
+    school: cols => {
+      const big = cols > 70;
+      const list = [
+        { depth: 0, type: 'pale' }, { depth: 0, type: 'pale' }, { depth: 0, type: 'pale' },
+        { depth: 1, type: 'blue' }, { depth: 1, type: 'coral' }, { depth: 1, type: 'blue' },
+        { depth: 2, type: 'blue' }, { depth: 2, type: 'coral' }
+      ];
+      if (big) list.push({ depth: 2, type: 'calico' });
+      return list;
+    }
+  });
+  ponds.push(hero);
+  $('#fishCount').textContent = String(hero.fish.length).padStart(2, '0');
+
+  const tankSpecs = { blue: 'blue', coral: 'coral', calico: 'calico' };
+  $$('canvas[data-tank]').forEach(cv => {
+    const kind = tankSpecs[cv.dataset.tank];
+    const p = new Pond(cv, {
+      cell: w => (w < 360 ? 7 : 9), margin: -3, lenScale: 1,
+      school: cols => [{ depth: 0, type: 'pale', len: 6 }, { depth: 0, type: 'pale', len: 5 }, { depth: 2, type: kind === 'calico' ? 'blue' : kind, len: Math.max(10, cols * 0.3), speed: 0.8 }].map((s, i) => i === 2 && kind === 'calico' ? { ...s, type: 'calico' } : s)
+    });
+    p.visible = false;
+    ponds.push(p);
+  });
+
+  /* Visibility and loop */
+  let paused = false, running = false, lastT = 0, acc = 0;
+  const visIO = new IntersectionObserver(entries => entries.forEach(e => {
+    const p = ponds.find(p => p.cv === e.target); if (p) p.visible = e.isIntersecting;
+  }));
+  ponds.forEach(p => visIO.observe(p.cv));
+  function frame(t) {
+    if (!running) return;
+    const dt = Math.min(100, t - (lastT || t)); lastT = t; acc += dt;
+    if (acc >= 33) {
+      acc = 0;
+      for (const p of ponds) { if (p.visible && p.cv.offsetParent !== null) { p.step(); p.draw(); } }
+    }
+    requestAnimationFrame(frame);
+  }
+  function syncRunning() {
+    const should = !reduce && !paused && !document.hidden;
+    if (should && !running) { running = true; lastT = 0; requestAnimationFrame(frame); }
+    else if (!should) running = false;
+  }
+  document.addEventListener('visibilitychange', syncRunning);
+
+  const pauseBtn = $('#pauseBtn');
+  pauseBtn.addEventListener('click', () => {
+    paused = !paused;
+    pauseBtn.textContent = paused ? 'play' : 'pause';
+    pauseBtn.setAttribute('aria-pressed', String(paused));
+    syncRunning();
+  });
+  if (reduce) pauseBtn.hidden = true;
+
+  window.addEventListener('pointermove', e => hero.setPointer(e.clientX, e.clientY, e.pointerType === 'mouse'), { passive: true });
+  heroCv.parentElement.addEventListener('pointerdown', e => {
+    if (e.target.closest('a, button')) return;
+    hero.setPointer(e.clientX, e.clientY, true);
+    if (!reduce) hero.ripples.push({ x: hero.pointer.x, y: hero.pointer.y, r: 0.5, life: 1 });
+    if (e.pointerType !== 'mouse') setTimeout(() => (hero.pointer.on = false), 900);
+  });
+  document.addEventListener('pointerleave', () => (hero.pointer.on = false));
+
+  let rTimer;
+  window.addEventListener('resize', () => { clearTimeout(rTimer); rTimer = setTimeout(() => ponds.forEach(p => p.cv.offsetParent !== null && p.resize(false)), 150); });
+
+  /* ---------- Reveals ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('[data-reveal]').forEach(el => io.observe(el));
+
+  /* ---------- Router ---------- */
+  const views = { home: $('#view-home'), work: $('#view-work'), team: $('#view-team') };
+  const titles = { home: 'Durlin', work: 'Work · Durlin', team: 'Team · Durlin' };
+  let current = null, pendingTarget = null, pendingContact = false;
+  function afterShow() {
+    if (current === 'team') ponds.forEach(p => { if (p !== hero && p.cv.offsetParent !== null) p.resize(!p.fish.length || !p.grid); });
+    if (current === 'home') hero.resize(false);
+    $('#fishCount').textContent = String(hero.fish.length).padStart(2, '0');
+    if (pendingContact) { pendingContact = false; $('#contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+    else if (pendingTarget) { const t = document.getElementById(pendingTarget); pendingTarget = null; if (t) t.scrollIntoView(); }
+  }
+  function show(key, first) {
+    if (key === current) { afterShow(); return; }
+    const next = views[key], prev = current && views[current];
+    current = key; document.title = titles[key];
+    $$('[data-route]').forEach(a => a.dataset.route === key ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    const swap = () => {
+      if (prev) { prev.hidden = true; prev.classList.remove('is-leaving'); }
+      next.hidden = false; window.scrollTo(0, 0);
+      if (!first) { next.classList.add('is-entering'); next.getBoundingClientRect(); requestAnimationFrame(() => next.classList.remove('is-entering')); $('#main').focus({ preventScroll: true }); }
+      afterShow();
+    };
+    if (prev && !first) { prev.classList.add('is-leaving'); setTimeout(swap, reduce ? 0 : 160); } else swap();
+  }
+  function route(first) { const n = location.hash.slice(1); show(views[n] ? n : (n === 'contact' ? current || 'home' : 'home'), first); }
+  window.addEventListener('hashchange', () => route(false));
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-target]');
+    if (t) { pendingTarget = t.dataset.target; if (location.hash === '#work') { e.preventDefault(); afterShow(); } }
+    const c = e.target.closest('[data-goto-contact]');
+    if (c) { e.preventDefault(); pendingContact = true; afterShow(); }
+    const h = e.target.closest('a[href="#home"]');
+    if (h && (location.hash === '#home' || location.hash === '')) { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
+  });
+
+  /* ---------- Copy email ---------- */
+  const copyBtn = $('#copyBtn'), copyStatus = $('#copyStatus');
+  copyBtn.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText($('#email').textContent.trim()); ok = true; } catch (_) {}
+    copyBtn.textContent = ok ? 'Copied' : 'Copy Failed';
+    copyStatus.textContent = ok ? 'Email address copied' : 'Select the address to copy it';
+    setTimeout(() => { copyBtn.textContent = 'Copy Email'; copyStatus.textContent = ''; }, 2000);
+  });
+
+  /* ---------- Clock ---------- */
+  const fmt = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+  const tick = () => ($('#clock').textContent = fmt.format(new Date()));
+  tick(); setInterval(tick, 30000);
+
+  /* ---------- Boot ---------- */
+  const saved = store.get();
+  applyTheme(saved || currentTheme(), false);
+  systemDark.addEventListener?.('change', () => { if (!store.get()) applyTheme(systemDark.matches ? 'dark' : 'light', false); });
+  route(true);
+  syncRunning();
+})();
+</script>
+</body>
+</html>

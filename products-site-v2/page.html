@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121a3f">
+<title>Pulse BI, ClassHQ and Aisle: software for shops and academies | Durlin</title>
+<meta name="description" content="Pulse BI, ClassHQ and Aisle from Durlin, plus websites, business automation and AI agents built for your business. Book a demo on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Software for shops and academies | Durlin">
+<meta property="og:description" content="Pulse BI, ClassHQ and Aisle run on your phone, laptop or WhatsApp. Book a demo on WhatsApp.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 6 H30 A24 24 0 0 1 51.8 20 H8 Z' fill='%232f49ad'/%3E%3Cpath d='M14 23 H52.96 A24 24 0 0 1 52.96 37 H14 Z' fill='%23e8633c'/%3E%3Cpath d='M8 40 H51.8 A24 24 0 0 1 30 54 H8 Z' fill='%232f49ad'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Durlin","url":"https://durlin.app","description":"A software and creative studio. Makers of Pulse BI, ClassHQ and Aisle, and builders of websites, business automation, AI agents and apps.","sameAs":["https://instagram.com/durlinhq"],"contactPoint":{"@type":"ContactPoint","telephone":"+91-99951-10466","contactType":"sales","availableLanguage":"en"}}
+</script>
+<style>
+@font-face { font-family: "Poppins"; src: url("data:font/woff2;base64,__F_POP6__") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("data:font/woff2;base64,__F_POP7__") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("data:font/woff2;base64,__F_INSTR__") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --navy-900: #121a3f; --navy-800: #1a2552; --navy-700: #22306f; --cobalt: #2f49ad; --coral: #e8633c; --coral-2: #f07a55;
+  --paper: #f7f5f0; --paper-2: #efece4; --card: #ffffff; --ink: #161a2c; --ink-2: #4a5068; --line: #e2ded4;
+  --on-dark: #f5f3ee; --on-dark-2: #c3c9e3; --fig-edge: #c9d1ee; --fig-mid: #8592c6; --fig-lo: #4d5c9c;
+  --font-head: "Poppins", ui-sans-serif, system-ui, sans-serif; --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --t-display: clamp(2.5rem, 3.4vw + 1.25rem, 4.25rem); --t-h2: clamp(1.9rem, 1.6vw + 1.25rem, 2.75rem); --t-h3: 1.375rem;
+  --t-lead: 1.1875rem; --t-body: 1.0625rem; --t-sm: 0.875rem;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+  --r-pill: 999px; --r-card: 20px; --r-shot: 14px;
+  --container: 1200px; --gutter: 24px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --dur-press: 160ms; --dur-pop: 180ms;
+  --shadow-dark: 0 28px 56px -18px rgb(6 9 28 / 0.65);
+  --shadow: 0 1px 2px rgb(22 26 44 / 0.06), 0 12px 32px -12px rgb(22 26 44 / 0.22);
+  --focus: var(--cobalt);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-padding-top: 88px; color-scheme: light; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-body)/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-family: var(--font-head); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: var(--s4); top: -60px; z-index: 50; padding: var(--s2) var(--s4); background: var(--coral); color: var(--ink); border-radius: var(--r-pill); font-weight: 600; }
+.skip:focus-visible { top: var(--s3); }
+.dark { background: var(--navy-900); color: var(--on-dark); --focus: var(--coral); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Pills */
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 52px; padding: var(--s3) var(--s6); border: 0; border-radius: var(--r-pill); font: 600 1rem/1.2 var(--font-head); text-align: center; text-decoration: none; cursor: pointer; transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) var(--ease-out); }
+.pill:active { transform: scale(0.97); }
+.pill--coral { background: var(--coral); color: var(--ink); }
+.pill--navy { background: var(--navy-700); color: var(--on-dark); }
+.pill--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.pill--sm { min-height: 44px; padding: var(--s2) var(--s5); font-size: 0.9375rem; }
+@media (hover: hover) and (pointer: fine) {
+  .pill--coral:hover { background: var(--coral-2); }
+  .pill--navy:hover { background: var(--navy-800); }
+  .pill--line:hover { background: var(--paper-2); }
+}
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 40; background: var(--navy-900); color: var(--on-dark); --focus: var(--coral); }
+.nav__row { display: flex; align-items: center; gap: var(--s6); min-height: 76px; flex-wrap: wrap; padding-block: var(--s2); }
+.brand { display: inline-flex; align-items: center; gap: var(--s3); font: 700 1.375rem/1 var(--font-head); letter-spacing: -0.02em; text-decoration: none; }
+.brand svg { width: 30px; height: 30px; }
+.brand small { font: 600 0.875rem/1 var(--font-head); color: var(--on-dark-2); letter-spacing: 0; }
+.nav__links { display: flex; align-items: center; gap: var(--s2); list-style: none; margin: 0 0 0 var(--s4); padding: 0; }
+.nav__links > li > a, .drop__btn { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s3); border: 0; border-radius: var(--r-pill); background: none; font: 600 0.9688rem/1 var(--font-head); text-decoration: none; cursor: pointer; color: var(--on-dark); transition: background-color var(--dur-press) var(--ease-out); }
+.drop__btn svg { width: 12px; height: 12px; transition: transform var(--dur-pop) var(--ease-out); }
+.drop__btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) { .nav__links > li > a:hover, .drop__btn:hover { background: var(--navy-700); } }
+.nav__end { margin-left: auto; display: flex; align-items: center; gap: var(--s4); }
+.nav__end > a:not(.pill) { font: 600 0.9688rem/1 var(--font-head); text-decoration: none; padding: var(--s3) var(--s2); }
+@media (hover: hover) and (pointer: fine) { .nav__end > a:not(.pill):hover { text-decoration: underline; text-underline-offset: 6px; } }
+.drop { position: relative; }
+.drop__menu { position: absolute; left: 0; top: calc(100% + var(--s2)); min-width: 280px; margin: 0; padding: var(--s2); list-style: none; background: var(--card); color: var(--ink); border-radius: 16px; box-shadow: var(--shadow); transform-origin: top left; --focus: var(--cobalt); }
+.drop__menu a { display: grid; gap: 2px; padding: var(--s3) var(--s4); border-radius: 10px; text-decoration: none; }
+.drop__menu b { font: 600 1rem/1.3 var(--font-head); }
+.drop__menu span { font-size: var(--t-sm); color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) { .drop__menu a:hover { background: var(--paper); } }
+.drop__menu:not([hidden]), .mmenu:not([hidden]) { animation: pop var(--dur-pop) var(--ease-out); }
+@keyframes pop { from { opacity: 0; transform: scale(0.97); } }
+.mbtn { display: none; }
+.mmenu { position: absolute; left: var(--gutter); right: var(--gutter); top: calc(100% + var(--s2)); padding: var(--s3); background: var(--card); color: var(--ink); border-radius: 16px; box-shadow: var(--shadow); transform-origin: top right; --focus: var(--cobalt); }
+.mmenu ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.mmenu a:not(.pill) { display: block; padding: var(--s3) var(--s4); border-radius: 10px; font: 600 1rem/1.3 var(--font-head); text-decoration: none; }
+.mmenu .pill { width: 100%; margin-top: var(--s3); }
+.mmenu__sub a { padding-left: var(--s6) !important; font-weight: 400 !important; font-family: var(--font-body) !important; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; padding-block: var(--s8) var(--s9); }
+.blobs { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.blobs .b1 { fill: var(--navy-800); }
+.blobs .b2 { fill: var(--navy-700); }
+.slides { position: relative; display: grid; touch-action: pan-y; }
+.slide { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s7); align-items: center; transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out), visibility 0s linear 500ms; }
+.slide:not(.is-current) { opacity: 0; visibility: hidden; transform: translateX(var(--off, 32px)); }
+.slide.is-current { transition-delay: 0s; }
+.hero__h, .slide__title { font-size: var(--t-display); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; max-width: 12ch; }
+.slide__title { font-size: clamp(2.2rem, 2.4vw + 1.25rem, 3.5rem); max-width: 15ch; }
+.slides__nav { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s8); }
+.slides__nav[hidden] { display: none; }
+.slides__nav [role="tablist"] { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.tab { position: relative; overflow: hidden; min-height: 44px; padding: 0 var(--s5); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--on-dark-2); font: 600 0.9375rem/1 var(--font-head); cursor: pointer; transition: background-color var(--dur-press) var(--ease-out), color var(--dur-press) var(--ease-out), transform var(--dur-press) var(--ease-out); }
+.tab:active, .slides__pause:active { transform: scale(0.97); }
+.tab[aria-selected="true"] { background: var(--navy-700); color: var(--on-dark); }
+.tab__fill { position: absolute; left: var(--s5); right: var(--s5); bottom: 7px; height: 2px; border-radius: 2px; background: var(--coral); transform: scaleX(0); transform-origin: 0 50%; }
+.tab[aria-selected="true"] .tab__fill { animation: fill 7000ms linear forwards; }
+#tab-0[aria-selected="true"] .tab__fill { animation-duration: 10000ms; }
+.hero[data-paused] .tab__fill { animation-play-state: paused; }
+.hero[data-stopped] .tab__fill { visibility: hidden; }
+@keyframes fill { to { transform: scaleX(1); } }
+.slides__pause { display: grid; place-items: center; width: 44px; height: 44px; margin-left: var(--s2); border: 0; border-radius: 50%; background: transparent; color: var(--on-dark); box-shadow: inset 0 0 0 2px var(--navy-700); cursor: pointer; transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) var(--ease-out); }
+.slides__pause svg { width: 14px; height: 14px; }
+.slides__arrow { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--navy-800); color: var(--on-dark); box-shadow: inset 0 0 0 1px var(--navy-700); cursor: pointer; transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) var(--ease-out); }
+.slides__arrow svg { width: 20px; height: 20px; }
+.slides__arrow:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .slides__arrow:hover { background: var(--navy-700); } }
+/* Two-column screens: the arrows sit at the sides of the banner, centred on it (the nav row below is 64px gap + 44px tall). */
+@media (min-width: 64.0625rem) {
+  .hero > .container { position: relative; }
+  .slides__nav { position: static; }
+  .slides__arrow { position: absolute; top: calc(50% - 54px - 28px); width: 56px; height: 56px; }
+  .slides__arrow--prev { left: -88px; }
+  .slides__arrow--next { right: -88px; }
+}
+/* Below 1360px the side margins are too thin, so the hero makes room for the arrows inside its own padding. */
+@media (min-width: 64.0625rem) and (max-width: 84.99rem) {
+  .hero > .container { padding-inline: 84px; }
+  .slides__arrow--prev { left: 14px; }
+  .slides__arrow--next { right: 14px; }
+}
+.slides__pause .ico-play, .hero[data-stopped] .slides__pause .ico-pause { display: none; }
+.hero[data-stopped] .slides__pause .ico-play { display: block; }
+@media (hover: hover) and (pointer: fine) { .tab:hover { color: var(--on-dark); } .slides__pause:hover { background: var(--navy-800); } }
+.hero__lead { margin-top: var(--s5); max-width: 34ch; font-size: var(--t-lead); color: var(--on-dark-2); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s4); margin-top: var(--s7); }
+.proof { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s6); font-size: var(--t-sm); color: var(--on-dark-2); }
+.proof svg { flex: none; width: 20px; height: 20px; color: var(--coral); }
+.figure { position: relative; justify-self: center; width: min(100%, 560px); }
+.figure__disc { position: absolute; inset: -6% -4% 2%; border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%; background: var(--navy-700); }
+.devices { position: relative; aspect-ratio: 56 / 44; }
+.dev { position: absolute; margin: 0; transition: transform 450ms var(--ease-out), opacity 450ms var(--ease-out); }
+.dev img { width: 100%; height: auto; }
+.dev--laptop { left: 6%; top: 5%; width: 80%; z-index: 1; border-radius: 12px; background: var(--card); box-shadow: var(--shadow-dark); overflow: hidden; }
+.dev__bar { display: flex; gap: 6px; padding: 9px 12px; background: var(--paper-2); }
+.dev__bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.dev--phone { padding: 5px; border-radius: 22px; background: var(--ink); box-shadow: var(--shadow-dark), inset 0 0 0 1px var(--fig-lo); }
+.dev--phone img { border-radius: 17px; }
+.dev--class { right: 0; top: 24%; width: 27%; z-index: 2; }
+.dev--aisle { left: 0; bottom: 0; width: 24%; z-index: 3; }
+a.dev, a.slide__vis { display: block; color: inherit; text-decoration: none; }
+a.dev:focus-visible { outline-offset: 5px; border-radius: 16px; }
+a.dev:active { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) { a.dev:hover, a.slide__vis:hover .dev { transform: translateY(-6px) scale(1.03); z-index: 4; } }
+.dev--solo { left: 44%; top: 0; width: 33%; z-index: 2; }
+.vis-card { position: absolute; left: 4%; top: 22%; width: 42%; z-index: 1; }
+.vis-card .catalog { width: 100%; color: var(--ink); }
+.vis-tiles { position: absolute; inset: 6% 4%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.vis-tiles span { display: grid; align-content: center; justify-items: start; gap: var(--s3); padding: var(--s5); border-radius: var(--r-card); background: var(--navy-800); box-shadow: inset 0 0 0 1px var(--fig-lo); font: 600 1.0625rem/1.25 var(--font-head); transition: transform 450ms var(--ease-out); }
+.vis-tiles svg { width: 32px; height: 32px; color: var(--coral); }
+@media (hover: hover) and (pointer: fine) { a.slide__vis:hover .vis-tiles span { transform: translateY(-4px); } }
+
+/* Sections */
+.section { padding-block: var(--s9); }
+.head { max-width: 40rem; }
+.head h2 { font-size: var(--t-h2); }
+.head p { margin-top: var(--s4); font-size: var(--t-lead); color: var(--ink-2); }
+.product { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s8); align-items: center; padding-block: var(--s8); border-top: 1px solid var(--line); }
+.products .head + .product { margin-top: var(--s7); }
+.product--flip .product__text { order: 2; }
+.pname { display: flex; align-items: center; gap: var(--s3); font-size: clamp(1.75rem, 1.2vw + 1.25rem, 2.25rem); }
+.pname svg { flex: none; width: 34px; height: 34px; color: var(--cobalt); }
+.plead { margin-top: var(--s3); font: 600 clamp(1.125rem, 0.4vw + 1rem, 1.3125rem)/1.4 var(--font-head); letter-spacing: -0.01em; max-width: 30ch; }
+.product__text > p { margin-top: var(--s4); color: var(--ink-2); max-width: 40ch; }
+.ticks { list-style: none; margin: var(--s5) 0 0; padding: 0; display: grid; gap: var(--s3); }
+.ticks li { display: flex; gap: var(--s3); align-items: flex-start; }
+.ticks svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--cobalt); }
+.sub { margin-top: var(--s6); padding: var(--s5); border-radius: 16px; background: var(--paper-2); }
+.sub h4 { margin: 0; font: 600 1.0625rem/1.3 var(--font-head); }
+.sub p { margin-top: var(--s2); color: var(--ink-2); }
+.more { display: inline-flex; margin-top: var(--s6); }
+.note { margin-top: var(--s3); font-size: var(--t-sm); color: var(--ink-2); }
+.shots { position: relative; padding: 0 10% 10% 0; }
+.shot { margin: 0; border-radius: var(--r-shot); background: var(--card); box-shadow: var(--shadow); overflow: hidden; outline: 1px solid var(--line); }
+.shot--phone { position: absolute; right: 0; bottom: 0; width: 28%; border-radius: 18px; }
+.shots--chat { padding: 0; display: flex; justify-content: center; gap: var(--s5); align-items: flex-end; }
+.shots--chat .shot--phone { position: static; width: min(46%, 260px); }
+.catalog { width: min(46%, 240px); padding: var(--s5); border-radius: var(--r-shot); background: var(--card); box-shadow: var(--shadow); outline: 1px solid var(--line); }
+.catalog b { display: block; font: 600 1rem/1.3 var(--font-head); }
+.catalog .muted { font-size: var(--t-sm); color: var(--ink-2); }
+.catalog .price { margin-top: var(--s2); font: 600 1.25rem/1 var(--font-head); font-variant-numeric: tabular-nums; }
+.sizes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); margin: var(--s4) 0 0; padding: 0; list-style: none; text-align: center; font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
+.sizes li { padding: var(--s2) 0; border-radius: 8px; background: var(--paper); }
+.sizes li span { display: block; color: var(--ink-2); }
+.omni { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); margin-top: var(--s5); padding: var(--s5) var(--s6); border-radius: var(--r-card); background: var(--paper-2); }
+.omni p { font: 600 1.0625rem/1.4 var(--font-head); }
+.omni a { font-weight: 600; text-underline-offset: 4px; }
+
+.dark .head p { color: var(--on-dark-2); }
+.svc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); margin: var(--s7) 0 0; padding: 0; list-style: none; }
+.svc li { padding: var(--s6); border-radius: var(--r-card); background: var(--navy-800); box-shadow: inset 0 0 0 1px var(--navy-700); }
+.svc svg { width: 32px; height: 32px; color: var(--coral); }
+.svc h3 { margin-top: var(--s4); font-size: var(--t-h3); }
+.svc p { margin-top: var(--s2); color: var(--on-dark-2); }
+.svc__end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s6); margin-top: var(--s7); }
+.svc__end p { color: var(--on-dark-2); }
+.svc__end p a { color: var(--on-dark); font-weight: 600; text-underline-offset: 4px; }
+.pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); margin-top: var(--s7); }
+.pair { padding: var(--s6); border-radius: var(--r-card); background: var(--card); outline: 1px solid var(--line); display: grid; gap: var(--s4); align-content: start; }
+.pair h3 { font-size: var(--t-h3); }
+.pair dl { margin: 0; display: grid; gap: var(--s4); }
+.pair dt { font: 600 var(--t-sm)/1 var(--font-head); color: var(--ink-2); }
+.pair dd { margin: var(--s2) 0 0; }
+.pair div + div { padding-top: var(--s4); border-top: 1px solid var(--line); }
+.pair div + div dt { color: var(--cobalt); }
+
+.tablewrap { margin-top: var(--s7); overflow-x: auto; border-radius: var(--r-card); outline: 1px solid var(--line); background: var(--card); }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th, td { padding: var(--s4) var(--s5); text-align: left; vertical-align: top; }
+thead th { font: 600 var(--t-sm)/1.3 var(--font-head); color: var(--ink-2); background: var(--paper-2); }
+tbody tr + tr td, tbody tr + tr th { border-top: 1px solid var(--line); }
+tbody th { font: 600 1rem/1.4 var(--font-head); }
+
+.faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s8); }
+.faq__list { display: grid; gap: var(--s3); }
+details { border-radius: 16px; background: var(--card); outline: 1px solid var(--line); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); min-height: 60px; padding: var(--s4) var(--s5); font: 600 1.0625rem/1.4 var(--font-head); cursor: pointer; list-style: none; border-radius: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary svg { flex: none; width: 18px; height: 18px; transition: transform var(--dur-pop) var(--ease-out); }
+details[open] summary svg { transform: rotate(45deg); }
+details p { padding: 0 var(--s5) var(--s5); color: var(--ink-2); }
+
+.close { position: relative; overflow: hidden; margin-block: 0 var(--s9); padding: var(--s9) var(--s8); border-radius: 28px; }
+.close .blobs .b1 { fill: var(--navy-800); }
+.close__inner { position: relative; max-width: 36rem; }
+.close h2 { font-size: var(--t-h2); }
+.close p { margin-top: var(--s4); font-size: var(--t-lead); color: var(--on-dark-2); }
+.close .pill { margin-top: var(--s6); }
+
+.footer { padding-block: var(--s7); border-top: 1px solid var(--line); }
+.footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s5); }
+.footer p { color: var(--ink-2); }
+.footer ul { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); list-style: none; margin: 0; padding: 0; }
+.footer li a { display: inline-flex; align-items: center; gap: var(--s2); padding-block: var(--s2); font-weight: 600; text-underline-offset: 4px; }
+.footer li svg { flex: none; width: 20px; height: 20px; }
+
+@media (max-width: 75rem) {
+  .nav__row > nav { display: none; }
+  .mbtn { display: inline-flex; }
+}
+@media (max-width: 64rem) {
+  .slide, .product, .faq { grid-template-columns: minmax(0, 1fr); }
+  .hero > .container { display: flex; flex-direction: column; }
+  .slides__nav { order: -1; margin: 0 0 var(--s6); }
+  .product--flip .product__text { order: 0; }
+  .product { gap: var(--s6); }
+  .pairs { grid-template-columns: minmax(0, 1fr); }
+  .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figure { width: min(100%, 520px); }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 20px; }
+  .nav__end .pill:not(.mbtn) { display: none; }
+  .hero { padding-block: var(--s6) var(--s8); }
+  .section { padding-block: var(--s8); }
+  .product { padding-block: var(--s7); }
+  .shots { padding: 0; }
+  .vis-card { display: none; }
+  .slides__nav { flex-wrap: nowrap; }
+  .slides__nav [role="tablist"] { position: relative; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .slides__nav [role="tablist"]::-webkit-scrollbar { display: none; }
+  .tab { flex: none; padding: 0 var(--s4); }
+  .tab__fill { left: var(--s4); right: var(--s4); }
+  .slides__pause { flex: none; }
+  .dev--solo { left: 33%; }
+  .vis-tiles span { padding: var(--s4); font-size: 0.9375rem; }
+  .svc { grid-template-columns: minmax(0, 1fr); }
+  .shot--phone { position: relative; width: 58%; margin: calc(var(--s7) * -1) 0 0 auto; }
+  .shots--chat { flex-direction: column; align-items: stretch; }
+  .shots--chat .shot--phone, .catalog { width: 100%; margin: 0; }
+  .shots--chat .shot--phone { width: 72%; align-self: center; }
+  .close { padding: var(--s8) var(--s5); border-radius: 22px; }
+  .pill { width: 100%; }
+  .nav__end .pill, .omni .pill { width: auto; }
+}
+/* Motion: one load sequence in the hero, reveals that play once on scroll, and a few scroll-linked layers. */
+:root { --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1); --ease-wipe: cubic-bezier(0.77, 0, 0.175, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  .slide:first-child .slide__copy > * { animation: rise 640ms var(--ease-reveal) both; }
+  .slide:first-child .slide__copy > :nth-child(2) { animation-delay: 70ms; }
+  .slide:first-child .slide__copy > :nth-child(3) { animation-delay: 140ms; }
+  .slide:first-child .slide__copy > :nth-child(4) { animation-delay: 210ms; }
+  .slide:first-child .slide__copy > :nth-child(5) { animation-delay: 280ms; }
+  .slide:first-child .figure { animation: settle 900ms var(--ease-reveal) 120ms both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+  /* The headline is the largest paint on the first screen, so it moves but never starts invisible. */
+  .hero__h { animation-name: rise-solid; }
+  @keyframes rise-solid { from { transform: translateY(16px); } }
+  @keyframes settle { from { opacity: 0; transform: translateY(12px) scale(0.96); } }
+}
+/* data-reveal is set by the script, so without JavaScript nothing is hidden. .in shows an element; .done follows once it has landed, so press and hover transitions work. */
+[data-reveal] { transition: opacity 600ms var(--ease-reveal), transform 600ms var(--ease-reveal); transition-delay: calc(var(--i, 0) * 70ms); }
+[data-reveal]:not(.in) { opacity: 0; transform: translateY(20px); }
+[data-reveal].done { transition: none; }
+.pill[data-reveal].done { transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) var(--ease-out); }
+.shots[data-reveal] { transition: none; }
+.shots[data-reveal]:not(.in) { opacity: 1; transform: none; }
+.shots[data-reveal] > * { transition: clip-path 800ms var(--ease-wipe), opacity 600ms var(--ease-reveal), transform 700ms var(--ease-reveal); clip-path: inset(-48px); }
+.shots[data-reveal]:not(.in) > :first-child { clip-path: inset(0 -48px 100% -48px); }
+.shots[data-reveal] > :last-child:not(:first-child) { transition-delay: 220ms; }
+.shots[data-reveal]:not(.in) > :last-child:not(:first-child) { opacity: 0; transform: translateY(32px); }
+.progress { display: none; }
+@media print { [data-reveal], .shots[data-reveal] > * { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; } }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .progress { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--coral); transform-origin: 0 50%; animation: grow linear both; animation-timeline: scroll(root); }
+    .hero > .blobs { animation: drift linear both; animation-timeline: view(); animation-range: exit; }
+    .figure__disc { animation: sink linear both; animation-timeline: view(); animation-range: exit; }
+    .dev--class { animation: float-a linear both; animation-timeline: view(); animation-range: exit; }
+    .dev--aisle { animation: float-b linear both; animation-timeline: view(); animation-range: exit; }
+    @keyframes float-a { to { translate: 0 -36px; } }
+    @keyframes float-b { to { translate: 0 -72px; } }
+    .close .blobs { animation: sway linear both; animation-timeline: view(); animation-range: cover; }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes drift { to { transform: translateY(20%); } }
+    @keyframes sink { to { transform: translateY(56px); } }
+    @keyframes sway { from { transform: translateX(6%); } to { transform: translateX(-6%); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab__fill { display: none; }
+  *, *::before, *::after { transition-duration: 0ms !important; }
+  [data-reveal]:not(.in) { transform: none; }
+  .shots[data-reveal]:not(.in) > * { clip-path: inset(-48px); transform: none; }
+  [data-reveal], .shots[data-reveal] > * { transition: opacity 300ms ease-out !important; }
+  .drop__menu:not([hidden]), .mmenu:not([hidden]) { animation: fade var(--dur-pop) ease-out; }
+  @keyframes fade { from { opacity: 0; } }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="container nav__row">
+    <a class="brand" href="#top" aria-label="Durlin products, home">
+      <svg viewBox="8 6 45 48" aria-hidden="true"><path d="M8 6 H30 A24 24 0 0 1 51.8 20 H8 Z" fill="#5f78d8"/><path d="M14 23 H52.96 A24 24 0 0 1 52.96 37 H14 Z" fill="#e8633c"/><path d="M8 40 H51.8 A24 24 0 0 1 30 54 H8 Z" fill="#5f78d8"/></svg>
+      <span translate="no">Durlin</span> <small>Products</small>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li class="drop">
+          <button class="drop__btn" type="button" aria-expanded="false" aria-controls="drop-products">Products <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 3.5 4-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="drop__menu" id="drop-products" hidden>
+            <li><a href="#pulse"><b translate="no">Pulse BI</b><span>Sales, margin, stock and dues on one screen</span></a></li>
+            <li><a href="#classhq"><b translate="no">ClassHQ</b><span>Attendance and fees for academies</span></a></li>
+            <li><a href="#aisle"><b translate="no">Aisle</b><span>Answers your shop’s customers on WhatsApp</span></a></li>
+            <li><a href="#omni"><b translate="no">Omni</b><span>A panel for After Effects, coming soon</span></a></li>
+          </ul>
+        </li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#before-after">Before and after</a></li>
+        <li><a href="#requirements">What you need</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </nav>
+    <div class="nav__end">
+      <a class="pill pill--coral pill--sm" href="__WA__?text=Hi%20Durlin%2C%20I%E2%80%99d%20like%20a%20product%20demo.">Book A Demo</a>
+      <button class="pill pill--navy pill--sm mbtn" type="button" aria-expanded="false" aria-controls="mmenu">Menu</button>
+    </div>
+    <div class="mmenu" id="mmenu" hidden>
+      <ul>
+        <li><a href="#products">Products</a></li>
+        <li class="mmenu__sub"><a href="#pulse" translate="no">Pulse BI</a></li>
+        <li class="mmenu__sub"><a href="#classhq" translate="no">ClassHQ</a></li>
+        <li class="mmenu__sub"><a href="#aisle" translate="no">Aisle</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#before-after">Before and after</a></li>
+        <li><a href="#requirements">What you need</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+      <a class="pill pill--coral" href="__WA__?text=Hi%20Durlin%2C%20I%E2%80%99d%20like%20a%20product%20demo.">Book A Demo</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero dark" id="top" aria-labelledby="hero-h">
+    <svg class="blobs" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="b1" d="M-120 -80 C 180 -120 520 -40 640 160 C 760 360 700 560 560 700 C 420 840 120 860 -140 780 Z"/>
+      <path class="b1" d="M1240 620 C 1380 560 1560 600 1600 720 C 1640 840 1500 900 1360 880 C 1220 860 1120 700 1240 620 Z"/>
+    </svg>
+    <div class="container">
+      <h1 class="sr-only" id="hero-h">Durlin products: software for shops and academies</h1>
+      <div class="slides" aria-roledescription="carousel" aria-label="Durlin products and services">
+        <div class="slide is-current" id="slide-0" role="tabpanel" aria-roledescription="slide" aria-label="1 of 5: Overview">
+          <div class="slide__copy">
+            <h2 class="hero__h">Software For Shops And Academies</h2>
+            <p class="hero__lead"><span translate="no">Pulse BI</span>, <span translate="no">ClassHQ</span> and <span translate="no">Aisle</span> run on your phone, laptop or WhatsApp.</p>
+            <div class="actions">
+              <a class="pill pill--coral" href="__WA__?text=Hi%20Durlin%2C%20I%E2%80%99d%20like%20a%20product%20demo.">Book A Demo</a>
+              <a class="pill pill--navy" href="#products">See The Products</a>
+            </div>
+            <p class="proof"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 10.3l2.7 2.7L14.2 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span translate="no">Pulse BI</span> and <span translate="no">ClassHQ</span> are already running at businesses in Kerala.</span></p>
+          </div>
+          <div class="figure slide__vis">
+            <div class="figure__disc" aria-hidden="true"></div>
+            <div class="devices" role="group" aria-label="Product screens">
+              <a class="dev dev--laptop" href="#pulse" aria-label="Pulse BI: see the product"><div class="dev__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/pulse-sales.webp" width="1400" height="844" alt="" fetchpriority="high"></a>
+              <a class="dev dev--phone dev--class" href="#classhq" aria-label="ClassHQ: see the product"><img src="img/class-phone.webp" width="520" height="660" alt=""></a>
+              <a class="dev dev--phone dev--aisle" href="#aisle" aria-label="Aisle: see the product"><img src="img/aisle-whatsapp.webp" width="520" height="910" alt=""></a>
+            </div>
+          </div>
+        </div>
+        <div class="slide" id="slide-1" role="tabpanel" aria-roledescription="slide" aria-label="2 of 5: Pulse BI" inert>
+          <div class="slide__copy">
+            <h2 class="slide__title"><span translate="no">Pulse BI</span> Puts Sales, Stock And Dues On One Screen</h2>
+            <p class="hero__lead">Built from your sales and purchase records. <span translate="no">Ask Pulse</span> explains the numbers in plain words, in the browser or on WhatsApp.</p>
+            <div class="actions">
+              <a class="pill pill--coral" href="__WA__?text=Hi%20Durlin%2C%20I%E2%80%99d%20like%20a%20Pulse%20BI%20demo.">Book A Pulse BI Demo</a>
+              <a class="pill pill--navy" href="#pulse">See Pulse BI</a>
+            </div>
+          </div>
+          <a class="figure slide__vis" href="#pulse" tabindex="-1" aria-hidden="true">
+            <div class="figure__disc"></div>
+            <div class="devices">
+              <div class="dev dev--laptop"><div class="dev__bar"><i></i><i></i><i></i></div><img src="img/pulse-sales.webp" width="1400" height="844" alt="" loading="lazy"></div>
+              <div class="dev dev--phone dev--class"><img src="img/ask-pulse-whatsapp.webp" width="520" height="832" alt="" loading="lazy"></div>
+            </div>
+          </a>
+        </div>
+        <div class="slide" id="slide-2" role="tabpanel" aria-roledescription="slide" aria-label="3 of 5: ClassHQ" inert>
+          <div class="slide__copy">
+            <h2 class="slide__title"><span translate="no">ClassHQ</span> Handles Attendance And Fees</h2>
+            <p class="hero__lead">Tap to mark attendance, see who has paid, and send fee reminders on WhatsApp. In use at a dance academy in Kerala.</p>
+            <div class="actions">
+              <a class="pill pill--coral" href="__WA__?text=Hi%20Durlin%2C%20I%E2%80%99d%20like%20a%20ClassHQ%20demo.">Book A ClassHQ Demo</a>
+              <a class="pill pill--navy" href="#classhq">See ClassHQ</a>
+            </div>
+          </div>
+          <a class="figure slide__vis" href="#classhq" tabindex="-1" aria-hidden="true">
+            <div class="figure__disc"></div>
+            <div class="devices">
+              <div class="dev dev--laptop"><div class="dev__bar"><i></i><i></i><i></i></div><img src="img/class-fees.webp" width="1400" height="835" alt="" loading="lazy"></div>
+              <div class="dev dev--phone dev--class"><img src="img/class-phone.webp" width="520" height="660" alt="" loading="lazy"></div>
+            </div>
+          </a>
+        </div>
+        <div class="slide" id="slide-3" role="tabpanel" aria-roledescription="slide" aria-label="4 of 5: Aisle" inert>
+          <div class="slide__copy">
+            <h2 class="slide__title"><span translate="no">Aisle</span> Answers Your Customers On WhatsApp</h2>
+            <p class="hero__lead">Replies from your catalogue and policies, day or night, on your shop’s own WhatsApp number.</p>
+            <div class="actions">
+              <a class="pill pill--coral" href="__WA__?text=Hi%20Durlin%2C%20I%E2%80%99d%20like%20an%20Aisle%20demo.">Book An Aisle Demo</a>
+              <a class="pill pill--navy" href="#aisle">See Aisle</a>
+            </div>
+          </div>
+          <a class="figure slide__vis" href="#aisle" tabindex="-1" aria-hidden="true">
+            <div class="figure__disc"></div>
+            <div class="devices">
+              <div class="vis-card"><div class="catalog"><span class="muted">From your catalogue</span><b>Blue cotton kurta</b><span class="muted">Sizes S to XL</span><p class="price">₹1,200</p><ul class="sizes"><li>S<span>4</span></li><li>M<span>3</span></li><li>L<span>2</span></li><li>XL<span>0</span></li></ul></div></div>
+              <div class="dev dev--phone dev--solo"><img src="img/aisle-whatsapp.webp" width="520" height="910" alt="" loading="lazy"></div>
+            </div>
+          </a>
+        </div>
+        <div class="slide" id="slide-4" role="tabpanel" aria-roledescription="slide" aria-label="5 of 5: Services" inert>
+          <div class="slide__copy">
+            <h2 class="slide__title">We Also Build Custom Software</h2>
+            <p class="hero__lead">The team behind these products builds websites, business automation, AI agents and apps for businesses.</p>
+            <div class="actions">
+              <a class="pill pill--coral" href="__WA__?text=Hi%20Durlin%2C%20I%E2%80%99d%20like%20to%20talk%20about%20a%20project.">Tell Us What You Need</a>
+              <a class="pill pill--navy" href="#services">See Services</a>
+            </div>
+          </div>
+          <a class="figure slide__vis" href="#services" tabindex="-1" aria-hidden="true">
+            <div class="figure__disc"></div>
+            <div class="devices">
+              <div class="vis-tiles"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/></svg>Websites</span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Business automation</span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/><path d="M12 8.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>AI agents</span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>App development</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="slides__nav" hidden>
+        <button class="slides__arrow slides__arrow--prev" type="button" aria-label="Previous banner"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div role="tablist" aria-label="Choose a banner"><button class="tab" type="button" role="tab" id="tab-0" aria-controls="slide-0" aria-selected="true">Overview<i class="tab__fill" aria-hidden="true"></i></button><button class="tab" type="button" role="tab" id="tab-1" aria-controls="slide-1" aria-selected="false" tabindex="-1">Pulse BI<i class="tab__fill" aria-hidden="true"></i></button><button class="tab" type="button" role="tab" id="tab-2" aria-controls="slide-2" aria-selected="false" tabindex="-1">ClassHQ<i class="tab__fill" aria-hidden="true"></i></button><button class="tab" type="button" role="tab" id="tab-3" aria-controls="slide-3" aria-selected="false" tabindex="-1">Aisle<i class="tab__fill" aria-hidden="true"></i></button><button class="tab" type="button" role="tab" id="tab-4" aria-controls="slide-4" aria-selected="false" tabindex="-1">Services<i class="tab__fill" aria-hidden="true"></i></button></div>
+        <button class="slides__arrow slides__arrow--next" type="button" aria-label="Next banner"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="slides__pause" type="button" aria-label="Pause the banners" hidden><svg class="ico-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></svg><svg class="ico-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.8v10.4L12 7z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container products" id="products" aria-labelledby="products-h">
+    <div class="head">
+      <h2 id="products-h">Three products, one small team.</h2>
+      <p>We build and run all three ourselves, so we can change any of them to fit how you work.</p>
+    </div>
+
+    <article class="product" id="pulse" aria-labelledby="pulse-h">
+      <div class="product__text">
+        <h3 class="pname" id="pulse-h"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="2" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 15v-3M11 15V8M15 15v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span translate="no">Pulse BI</span></h3>
+        <p class="plead">Your sales, margin, stock and dues on one screen.</p>
+        <p><span translate="no">Pulse BI</span> reads your sales and purchase records and builds the owner’s view for you. It’s in use at a business in Kerala.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor" opacity="0.12"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Sales and profit, compared with last month</li>
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor" opacity="0.12"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Reorder alerts before an item runs out</li>
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor" opacity="0.12"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Money customers owe and stock that isn’t moving</li>
+        </ul>
+        <div class="sub">
+          <h4>Ask Pulse: ask your numbers why</h4>
+          <p>Type “Why is margin down this month?” in the browser or on WhatsApp. It answers from your own figures, says which report each answer comes from, and runs on a local AI model, so your figures stay off public AI services.</p>
+        </div>
+        <a class="pill pill--line more" href="__WA__?text=Hi%20Durlin%2C%20I%E2%80%99d%20like%20a%20Pulse%20BI%20demo."><span>Book A <span translate="no">Pulse BI</span> Demo</span></a>
+      </div>
+      <div>
+        <div class="shots">
+          <figure class="shot"><img src="img/pulse-sales.webp" width="1400" height="844" alt="Pulse BI sales view: net sales, gross profit, margin and average bill, with a bar chart of sales by day" loading="lazy"></figure>
+          <figure class="shot shot--phone"><img src="img/ask-pulse-whatsapp.webp" width="520" height="832" alt="Ask Pulse on WhatsApp listing items to reorder and the total customers owe" loading="lazy"></figure>
+        </div>
+        <p class="note">Real <span translate="no">Pulse BI</span> screens with a demo store’s data. The WhatsApp view is a mock-up.</p>
+      </div>
+    </article>
+
+    <article class="product product--flip" id="classhq" aria-labelledby="class-h">
+      <div class="product__text">
+        <h3 class="pname" id="class-h"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="2" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 8h2M6.5 12h2M11.5 8h4M11.5 12h4M6.5 16h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span translate="no">ClassHQ</span></h3>
+        <p class="plead">Attendance and fees for academies and coaching centres.</p>
+        <p><span translate="no">ClassHQ</span> replaces the register and the fee notebook, and reminds parents for you. It’s in use at a dance academy in Kerala.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor" opacity="0.12"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tap to mark attendance for each batch</li>
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor" opacity="0.12"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>See who has paid and who is overdue</li>
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor" opacity="0.12"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Send fee reminders on WhatsApp</li>
+        </ul>
+        <a class="pill pill--line more" href="__WA__?text=Hi%20Durlin%2C%20I%E2%80%99d%20like%20a%20ClassHQ%20demo."><span>Book A <span translate="no">ClassHQ</span> Demo</span></a>
+      </div>
+      <div>
+        <div class="shots">
+          <figure class="shot"><img src="img/class-fees.webp" width="1400" height="835" alt="ClassHQ fees page for December: amount paid, amount to collect, and students with overdue fees" loading="lazy"></figure>
+          <figure class="shot shot--phone"><img src="img/class-phone.webp" width="520" height="660" alt="ClassHQ attendance on a phone: 8 of 9 students marked present" loading="lazy"></figure>
+        </div>
+        <p class="note">Screens show a demo academy.</p>
+      </div>
+    </article>
+
+    <article class="product" id="aisle" aria-labelledby="aisle-h">
+      <div class="product__text">
+        <h3 class="pname" id="aisle-h"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 18l1.2-3.6A8 8 0 1 1 8 17.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span translate="no">Aisle</span></h3>
+        <p class="plead">Answers your shop’s customers on WhatsApp.</p>
+        <p><span translate="no">Aisle</span> replies from your own catalogue and policies, day or night.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor" opacity="0.12"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Stock, sizes and prices from your catalogue</li>
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor" opacity="0.12"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Delivery and opening-hours questions</li>
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor" opacity="0.12"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Runs on your shop’s WhatsApp number</li>
+        </ul>
+        <a class="pill pill--line more" href="__WA__?text=Hi%20Durlin%2C%20I%E2%80%99d%20like%20an%20Aisle%20demo."><span>Book An <span translate="no">Aisle</span> Demo</span></a>
+      </div>
+      <div>
+        <div class="shots shots--chat">
+          <div class="catalog">
+            <span class="muted">From your catalogue</span>
+            <b>Blue cotton kurta</b>
+            <span class="muted">Sizes S to XL</span>
+            <p class="price">₹1,200</p>
+            <ul class="sizes" aria-label="Stock by size">
+              <li>S<span>4</span></li><li>M<span>3</span></li><li>L<span>2</span></li><li>XL<span>0</span></li>
+            </ul>
+            <p class="note">Same-day delivery for orders before noon, Sundays included.</p>
+          </div>
+          <figure class="shot shot--phone"><img src="img/aisle-whatsapp.webp" width="520" height="910" alt="Aisle answering a customer on WhatsApp about a kurta’s size and delivery" loading="lazy"></figure>
+        </div>
+        <p class="note">Sample catalogue and chat.</p>
+      </div>
+    </article>
+
+    <div class="omni" id="omni">
+      <p><span translate="no">Omni</span>, our panel for After Effects, is launching on Gumroad soon.</p>
+      <a href="__WA__?text=Hi%20Durlin%2C%20please%20send%20me%20the%20Omni%20launch%20link.">Get the launch link on WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="section dark" id="services" aria-labelledby="svc-h">
+    <div class="container">
+      <div class="head">
+        <h2 id="svc-h">Need something built for your business?</h2>
+        <p>The team behind these products also builds custom software. Tell us the problem and we’ll suggest what to build.</p>
+      </div>
+      <ul class="svc">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/></svg><h3>Websites</h3><p>Fast, mobile-first sites that send enquiries to your WhatsApp.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><h3>Business automation</h3><p>Invoices, reminders and reports handled by software.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/><path d="M12 8.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg><h3>AI agents for business</h3><p>Agents that answer customers and handle routine tasks.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><h3>App development</h3><p>Web and mobile apps built around your team, like <span translate="no">ClassHQ</span>.</p></li>
+      </ul>
+      <div class="svc__end">
+        <a class="pill pill--coral" href="__WA__?text=Hi%20Durlin%2C%20I%E2%80%99d%20like%20to%20talk%20about%20a%20project.">Tell Us What You Need</a>
+        <p>Looking for marketing, or creative and media? <a href="/">See the studio</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="before-after" aria-labelledby="ba-h" style="background: var(--paper-2);">
+    <div class="container">
+      <div class="head"><h2 id="ba-h">From notebooks to one screen.</h2></div>
+      <div class="pairs">
+        <div class="pair"><h3 translate="no">Pulse BI</h3><dl><div><dt>Before</dt><dd>Sales in one app, stock in a notebook.</dd></div><div><dt>With <span translate="no">Pulse BI</span></dt><dd>Sales, margin, reorders and dues on one screen.</dd></div></dl></div>
+        <div class="pair"><h3 translate="no">ClassHQ</h3><dl><div><dt>Before</dt><dd>Paper registers and reminders typed one by one.</dd></div><div><dt>With <span translate="no">ClassHQ</span></dt><dd>Tap to mark, and reminders go out on WhatsApp.</dd></div></dl></div>
+        <div class="pair"><h3 translate="no">Aisle</h3><dl><div><dt>Before</dt><dd>The same customer questions, answered by hand.</dd></div><div><dt>With <span translate="no">Aisle</span></dt><dd>Answers from your catalogue, even after closing.</dd></div></dl></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="requirements" aria-labelledby="req-h">
+    <div class="head"><h2 id="req-h">What you need to start.</h2></div>
+    <div class="tablewrap" role="region" aria-labelledby="req-h" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Product</th><th scope="col">Runs on</th><th scope="col">You’ll need</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" translate="no">Pulse BI</th><td>Browser, plus WhatsApp for <span translate="no">Ask Pulse</span></td><td>Sales and purchase records</td></tr>
+          <tr><th scope="row" translate="no">ClassHQ</th><td>Browser on phone, tablet or laptop</td><td>Student list and fees</td></tr>
+          <tr><th scope="row" translate="no">Aisle</th><td>WhatsApp</td><td>Shop WhatsApp number and catalogue</td></tr>
+          <tr><th scope="row" translate="no">Omni</th><td>After Effects</td><td>An After Effects install</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section container faq" id="faq" aria-labelledby="faq-h">
+    <div class="head">
+      <h2 id="faq-h">Questions people ask.</h2>
+      <p>Anything else? <a href="__WA__?text=Hi%20Durlin%2C%20I%20have%20a%20question.">Ask us on WhatsApp</a>.</p>
+    </div>
+    <div class="faq__list">
+      <details><summary>Do I need to install anything?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p><span translate="no">Pulse BI</span> and <span translate="no">ClassHQ</span> open in a browser. <span translate="no">Aisle</span> and <span translate="no">Ask Pulse</span> work in WhatsApp. <span translate="no">Omni</span> installs in After Effects.</p></details>
+      <details><summary>Is my business data private?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p><span translate="no">Ask Pulse</span> runs on a local AI model, so your figures stay off public AI services. For the others, we’ll explain where your data is kept before you start.</p></details>
+      <details><summary>Can you change a product to fit how we work?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p>Yes. <span translate="no">Durlin</span> also builds custom software, so reports, reminders and replies can fit your business.</p></details>
+      <details><summary>What does it cost?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p>It depends on the product and setup. Message us for a quote before you commit.</p></details>
+    </div>
+  </section>
+
+  <section class="container" aria-labelledby="close-h">
+    <div class="close dark">
+      <svg class="blobs" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="b1" d="M760 -60 C 960 -100 1260 0 1280 200 C 1300 400 1100 480 920 440 C 740 400 620 260 640 120 C 650 40 700 -50 760 -60 Z"/>
+      </svg>
+      <div class="close__inner">
+        <h2 id="close-h">See it working before you decide.</h2>
+        <p>A founder walks you through the product you need, on a call or in person.</p>
+        <a class="pill pill--coral" href="__WA__?text=Hi%20Durlin%2C%20I%E2%80%99d%20like%20a%20product%20demo.">Book A Demo On WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__row">
+    <p>Made by <a href="/" translate="no">Durlin</a>, a software and creative studio that also builds custom software for businesses.</p>
+    <ul>
+      <li><a href="__WA__"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.6l-.6.7c-.1.1-.2.3 0 .5.5.9 1.4 1.9 2.6 2.5.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.3.3.3.5 0 .5-.2 1.3-.9 1.7-.6.4-1.6.6-3.4-.2-2.2-1-3.8-3.1-4.4-4.3-.6-1.3-.3-2.4.1-3.1z" fill="currentColor"/></svg>WhatsApp +91 99951 10466</a></li>
+      <li><a href="https://instagram.com/durlinhq"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Instagram @durlinhq</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* Disclosure menus: one open at a time; Esc or a click outside closes and returns focus. */
+  const pairs = [...document.querySelectorAll('[aria-controls][aria-expanded]')].map((btn) => [btn, document.getElementById(btn.getAttribute('aria-controls'))]);
+  const close = (except, refocus) => pairs.forEach(([b, m]) => {
+    if (b === except || b.getAttribute('aria-expanded') !== 'true') return;
+    b.setAttribute('aria-expanded', 'false'); m.hidden = true; if (refocus) b.focus();
+  });
+  pairs.forEach(([btn, menu]) => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      close(btn, false);
+      btn.setAttribute('aria-expanded', String(open)); menu.hidden = !open;
+    });
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) close(null, false); });
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(null, true); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.drop, .mmenu, .mbtn')) close(null, false); });
+})();
+</script>
+<script>
+/* Hero banners: tabs, 7s autoplay with a visible timer, pause, arrow keys and swipe.
+   Autoplay holds while the pointer or focus is in the hero or the hero is off screen, and stops for good once you choose a banner. */
+(() => {
+  const hero = document.querySelector('.hero'), slides = [...hero.querySelectorAll('.slide')], tabs = [...hero.querySelectorAll('.tab')], pause = hero.querySelector('.slides__pause'), live = hero.querySelector('.slides');
+  let cur = 0, stopped = matchMedia('(prefers-reduced-motion: reduce)').matches, hover = false, focus = false, away = false;
+  const sync = () => {
+    hero.toggleAttribute('data-stopped', stopped);
+    hero.toggleAttribute('data-paused', stopped || hover || focus || away);
+    pause.setAttribute('aria-label', stopped ? 'Play the banners' : 'Pause the banners');
+    live.setAttribute('aria-live', stopped ? 'polite' : 'off');
+  };
+  const go = (n, moveFocus) => {
+    cur = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => { const on = i === cur; s.classList.toggle('is-current', on); s.inert = !on; s.style.setProperty('--off', i < cur ? '-32px' : '32px'); });
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === cur)); t.tabIndex = i === cur ? 0 : -1; });
+    const list = tabs[cur].parentElement; if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: tabs[cur].offsetLeft });
+    if (moveFocus) tabs[cur].focus();
+  };
+  const choose = (n, moveFocus) => { stopped = true; sync(); go(n, moveFocus); };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => choose(i));
+    t.querySelector('.tab__fill').addEventListener('animationend', () => { if (!stopped) go(cur + 1); });
+  });
+  hero.querySelector('[role="tablist"]').addEventListener('keydown', (e) => {
+    const n = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: slides.length - 1 }[e.key];
+    if (n === undefined) return;
+    e.preventDefault(); choose(n, true);
+  });
+  pause.addEventListener('click', () => { stopped = !stopped; sync(); });
+  hero.querySelector('.slides__arrow--prev').addEventListener('click', () => choose(cur - 1));
+  hero.querySelector('.slides__arrow--next').addEventListener('click', () => choose(cur + 1));
+  hero.querySelectorAll('.slide__copy, .slides__nav').forEach((el) => {
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; sync(); } });
+    el.addEventListener('pointerleave', () => { hover = false; sync(); });
+  });
+  hero.addEventListener('focusin', () => { focus = true; sync(); });
+  hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget)) { focus = false; sync(); } });
+  let x0 = null;
+  live.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+  live.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) choose(cur + (dx < 0 ? 1 : -1)); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { away = !e.isIntersecting; sync(); }).observe(hero);
+  pause.hidden = false; pause.parentElement.hidden = false;
+  sync(); go(0);
+})();
+</script>
+<script>
+/* Scroll reveals: play each time an element comes up from below. Reset only once it is fully below the viewport, so it never fades out in view. */
+(() => {
+  const els = [], timers = new Map();
+  const tag = (el, i) => { el.setAttribute('data-reveal', ''); if (i) el.style.setProperty('--i', i); els.push(el); };
+  document.querySelectorAll('.head, .product__text, .pairs, .faq__list, .close__inner, .svc').forEach((g) => [...g.children].forEach(tag));
+  document.querySelectorAll('.shots, .omni, .tablewrap, .svc__end').forEach((el) => tag(el, 0));
+  const show = (el) => { el.classList.add('in'); timers.set(el, setTimeout(() => el.classList.add('done'), 1400)); };
+  const hide = (el) => { clearTimeout(timers.get(el)); el.classList.remove('in', 'done'); };
+  /* Screenshots load lazily: wait for them (1.5s at most) so a slow connection never wipes in an empty card. */
+  const loaded = (img) => img.complete ? null : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); });
+  const ready = (el) => Promise.race([Promise.all([...el.querySelectorAll('img')].map(loaded)), new Promise((r) => setTimeout(r, 1500))]);
+  if (!('IntersectionObserver' in window)) return els.forEach(show);
+  const reveal = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting && !e.target.classList.contains('in')) ready(e.target).then(() => show(e.target)); }), { rootMargin: '0px 0px -10% 0px' });
+  const reset = new IntersectionObserver((entries) => entries.forEach((e) => { if (!e.isIntersecting && e.boundingClientRect.top > 0) hide(e.target); }));
+  els.forEach((el) => { reveal.observe(el); reset.observe(el); });
+})();
+</script>
+</body>
+</html>

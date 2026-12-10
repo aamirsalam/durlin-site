@@ -1,0 +1,53 @@
+# Durlin: websites, brand and marketing
+
+Handoff from a Claude app chat (Nov–Dec 2026). Claude Code reads this file automatically when started in this folder.
+
+## The company
+- **Durlin** is a software and creative studio. Tagline under the logo: "Software and Creative Studio".
+- Co-founders: Aamir Salam (Co-founder and Staff Platform Engineer, Kochi; runs most of it), Nikhil Kumar (AI software engineer, UK) and Bobby George (creative and media, Bangalore, on demand).
+- Domain: **durlin.app** (not bought yet). Instagram: **@durlinhq**. WhatsApp: **+91 99951 10466** (wa.me/919995110466). Planned mailbox: hello@durlin.app.
+- Brand colours: cobalt `#2f49ad`, coral `#e8633c`. Logo: "Layered D", three stacked bands with a coral middle band (`brand/durlin-logo.svg`).
+- Client services, in site copy: Websites, Business automation, AI agents for business, App development, Marketing, Creative and media.
+
+## Products
+- **Pulse BI**: business intelligence dashboard. Includes **Ask Pulse**, a question-answering agent on the web or WhatsApp that runs on a local LLM ("why are sales down this month?").
+- **ClassHQ**: academy management (attendance, fees, WhatsApp reminders). In use at a dance academy in Kerala. Never name that academy or its students. Local competitor: CoFee.
+- **Aisle**: customer-facing WhatsApp assistant that answers from a shop's catalogue and policies.
+- **Omni**: motion design toolkit for After Effects, sold on Gumroad. Removed from the studio site; still on the products site.
+- Demo data only: Cedar Home Store (Pulse BI, Aisle), Star Academy (ClassHQ).
+
+## Writing rules (full brief: `marketing/product-marketing-durlin.md`, v4)
+- Plain, confident, calm. Short sentences. No hype words ("revolutionary", "seamless", "cutting-edge"). Few exclamation marks.
+- No tool or vendor names for services (no AWS, Terraform). Say "creative and media", not "motion". Exception: "Omni, for After Effects".
+- No invented numbers, metrics or testimonials. There are none yet.
+
+## Folders
+| Folder | What it is |
+|---|---|
+| `studio-site/` | Main site, neo-brutalist, playful and retro-modern. **Aamir's top choice.** Edit `page.html`, run `./build.sh` to make `index.html`. `worst.html` is a dev-only worst-case data toggle page. |
+| `products-site/` | Separate standard modern products site (Pulse BI, Ask Pulse, ClassHQ, Aisle, Omni tabs; before/after; requirements table; FAQ). Edit `page.html`, `tokens.css` and `base.css`, then run `./build.sh`. |
+| `marketing/` | Product marketing brief v4 (positioning, voice, learnings, changelog). |
+| `brand/` | Logo SVG and the WhatsApp forward image (`card.html` renders it at 1080×1350). |
+| `screenshots/` | Screenshots Aamir shared in the chat, date-prefixed: Pulse BI, ClassHQ and Aisle app screens and feedback on site drafts. |
+| `site.json` + `build.py` | Choose which folder is live at `/` and `/products/`; every option in `previews` is also published at `/preview/<name>/` (noindex). `python build.py` writes `dist/` (git-ignored). |
+| `products-site-v2/` | Dark-hero products site made in Claude Code (see its BRIEF.md). |
+| `archive/` | Earlier site drafts (durlin, durlin-desk, durlin-pro, strata, triostack). Reference only. |
+
+Build scripts need only Python 3. Each `index.html` is a single file with fonts inlined; images sit in `img/`.
+
+## Design conventions used
+- Hallmark rules: colours only from tokens, a visible focus ring on every control, reduced motion handled, no eyebrow labels or tracked caps, about 80 words per screen at most.
+- Motion follows Emil Kowalski's rules: animate transform and opacity only, custom ease-out curves, hover effects only behind `(hover: hover) and (pointer: fine)`, press scale 0.97–0.98, reduced motion fades instead of moving.
+- Studio site: the hero card hover and click interactions must stay. Aamir noticed once when they were removed.
+- Products site, latest round: section padding 108px (88px failed the words-per-screen check), FAQ head spans 5 columns, Aisle panel has a catalogue card beside the phone, product panels have `min-height: 600px` on desktop.
+
+## Hosting plan (agreed, not done)
+1. ~~Buy durlin.app~~ Done 10 Dec 2026 on Cloudflare Registrar.
+2. Cloudflare Workers (static assets) from GitHub repo `aamirsalam/durlin-site`: build command `python3 build.py`, deploy `npx wrangler deploy` (`wrangler.jsonc`). Push to main = live. Switch designs by editing `site.json`.
+3. Email: Cloudflare Email Routing sends hello@ to Gmail; Gmail's "Send mail as" sends through Resend SMTP. Add SPF, DKIM and DMARC.
+4. Later: contact form on Workers. Pulse BI's LLM needs its own server.
+
+## Open items
+- Products site FAQ "Who sets it up?": Aamir hasn't confirmed the answer is true.
+- Before going live: add durlin.app to the WhatsApp forward card, share image and meta tags, `_redirects`, security headers.
+- Aisle's product name was still being chosen at one point. Confirm it's final.
