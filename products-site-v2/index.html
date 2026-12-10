@@ -65,7 +65,8 @@ button { font: inherit; color: inherit; }
 }
 
 /* Nav */
-.nav { position: sticky; top: 0; z-index: 40; background: var(--navy-900); color: var(--on-dark); --focus: var(--coral); }
+.nav { position: sticky; top: 0; z-index: 40; background: var(--navy-900); color: var(--on-dark); --focus: var(--coral); transition: transform var(--dur-pop) var(--ease-out); }
+.nav.is-hidden { transform: translateY(-100%); }
 .nav__row { display: flex; align-items: center; gap: var(--s6); min-height: 76px; flex-wrap: wrap; padding-block: var(--s2); }
 .brand { display: inline-flex; align-items: center; gap: var(--s3); font: 700 1.375rem/1 var(--font-head); letter-spacing: -0.02em; text-decoration: none; }
 .brand svg { width: 30px; height: 30px; }
@@ -685,6 +686,15 @@ details p { padding: 0 var(--s5) var(--s5); color: var(--ink-2); }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(null, true); });
   document.addEventListener('click', (e) => { if (!e.target.closest('.drop, .mmenu, .mbtn')) close(null, false); });
+
+  /* Header tucks away while scrolling down, returns on scroll up (same as products-site) */
+  const bar = document.querySelector('header.nav');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    bar.classList.toggle('is-hidden', y > lastY && y > 240 && !bar.contains(document.activeElement) && !bar.querySelector('[aria-expanded="true"]'));
+    lastY = y;
+  }, { passive: true });
 })();
 </script>
 <script>

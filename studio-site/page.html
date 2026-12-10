@@ -88,7 +88,8 @@ button { font: inherit; color: inherit; }
 .btn--sm { min-height: 42px; padding: 0 var(--space-md); font-size: var(--text-sm); }
 
 /* Nav */
-.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--line) solid var(--color-ink); }
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--line) solid var(--color-ink); transition: transform var(--dur-short) var(--ease-out); }
+.nav.is-hidden { transform: translateY(-100%); }
 .nav__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 76px; }
 .brand { display: inline-flex; align-items: center; gap: var(--space-sm); text-decoration: none; font: 800 1.5rem/1 var(--font-display); font-stretch: 118%; letter-spacing: -0.03em; }
 .brand svg { width: 34px; height: 34px; }
@@ -584,6 +585,15 @@ a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: tr
     t.innerHTML = '<span class="typing" aria-label="Typing"><i></i><i></i><i></i></span>';
     setTimeout(() => { fill(t, a, false); thread.scrollTop = thread.scrollHeight; }, reduce ? 0 : 750);
   }));
+
+  /* Header tucks away while scrolling down, returns on scroll up (same as products-site) */
+  const bar = document.querySelector('header.nav');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    bar.classList.toggle('is-hidden', y > lastY && y > 240 && !bar.contains(document.activeElement) && !bar.querySelector('.menu').open);
+    lastY = y;
+  }, { passive: true });
 })();
 </script>
 </body>
