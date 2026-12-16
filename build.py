@@ -34,6 +34,9 @@ def copy_site(folder, dest, url):
     html = re.sub(r'(<link rel="canonical" href=")[^"]*', r'\g<1>' + url, html)
     html = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\g<1>' + url, html)
     html = re.sub(r'(<meta property="og:image" content=")[^"]*og\.png', r'\g<1>' + url + 'og.png', html)
+    # Google only shows favicons it can fetch as files, not the inline one used for local previews.
+    html = re.sub(r'<link rel="icon" href="data:[^"]*">', '<link rel="icon" href="/favicon.ico" sizes="48x48">\n'
+                  '<link rel="icon" href="/favicon.svg" type="image/svg+xml">', html)
     open(os.path.join(dest, 'index.html'), 'w', encoding='utf-8', newline='').write(html)
     for extra in ('img', 'og.png'):
         src = os.path.join(folder, extra)
@@ -49,6 +52,9 @@ for folder in dict.fromkeys(sites.values()):
 copy_site(sites[cfg['home']], 'dist', BASE)
 for key, folder in sites.items():
     copy_site(folder, f'dist/{key}', f'{BASE}{key}/')
+
+for f in ('brand/favicon.ico', 'brand/favicon.svg', '404.html'):
+    shutil.copy(f, 'dist')
 
 # The /siteN copies are options to compare, so search engines only index the home page.
 headers = open('_headers', encoding='utf-8').read().rstrip() + '\n'
