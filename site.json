@@ -4,6 +4,7 @@
   "sites": {
     "site1": "studio-site",
     "site2": "products-site",
-    "site3": "products-site-v2"
+    "site3": "products-site-v2",
+    "site4": "tech-site"
   }
 }
