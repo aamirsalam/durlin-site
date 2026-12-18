@@ -17,10 +17,10 @@
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Durlin","url":"https://durlin.app/","description":"A software and creative studio for small businesses. Makers of Pulse BI, ClassHQ and Aisle.","email":"hello@durlin.app","telephone":"+91 99951 10466","areaServed":"IN","address":{"@type":"PostalAddress","addressLocality":"Kochi","addressRegion":"Kerala","addressCountry":"IN"},"sameAs":["https://www.instagram.com/durlinhq/"],"founder":[{"@type":"Person","name":"Aamir Salam","jobTitle":"Co-Founder and Principal Platform Engineer"},{"@type":"Person","name":"Nikhil Kumar"},{"@type":"Person","name":"Bobby George"}]}
 </script>
 <style>
-/* Hallmark · shape: centred stage (hero switcher, products, services, studio, card-back contact) · genre: modern-minimal · theme: custom · job: hire · idea: "One page that shows the studio's own products and services working, in the colours of the Durlin card." · vibe: "exact, calm, technical, made by people"
- * paper: oklch(96% 0.01 80) · accent: oklch(72% 0.14 40) · display: Space Grotesk · body: Manrope · hero: a centred headline over a tab switcher; each tab shows Pulse BI, ClassHQ, Aisle or the services, set on a navy band · nav: one cream bar, wordmark left, links right · footer: one navy line · imagery: the product (real Pulse BI, ClassHQ and Aisle screens, demo data) · signature: the switcher that puts each product's real screens on the first screen
- * axes: light/grotesk-sans/warm · posture: centred · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V3 · weakest: V, a centred head over a product stage is a common shape; it stays because the owner chose this concept from three, and the real screens and the card's navy band keep it specific */
+/* Hallmark · shape: the card, opened (split hero with switcher, products, services, studio, card-back contact) · genre: modern-minimal · theme: custom · job: hire · idea: "The site opens like the Durlin card: the navy panel makes the promise, the cream side shows the products and services working." · vibe: "exact, calm, technical, made by people"
+ * paper: oklch(96% 0.01 80) · accent: oklch(72% 0.14 40) · display: Space Grotesk · body: Manrope · hero: the card's navy panel holds the headline and actions; the cream side switches between Pulse BI, ClassHQ, Aisle and the services · nav: split bar continuing the card · footer: one navy line · imagery: the product (real Pulse BI, ClassHQ and Aisle screens, demo data) · signature: the card split with a live product switcher
+ * axes: light/grotesk-sans/warm · posture: split · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V3 · weakest: V, a split hero is common; it is the printed card's own layout, chosen by the owner from three mock-ups, so a visitor holding the card sees the same object */
 /* Hallmark · waive 26b · no form controls and no aria-disabled anywhere · nothing on the page can be disabled */
 @font-face { font-family: "Space Grotesk"; src: url("data:font/woff2;base64,__F_SG__") format("woff2"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: "Manrope"; src: url("data:font/woff2;base64,__F_MR__") format("woff2"); font-weight: 200 800; font-display: swap; }
@@ -89,28 +89,26 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 .logo .band-ink { fill: var(--color-navy); }
 .logo .band-coral { fill: var(--color-coral); }
 
-/* Top bar */
-.bar { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--s5); min-height: 80px; padding-inline: clamp(var(--s5), 4vw, var(--s8)); }
-.bar__brand { display: flex; align-items: center; }
+/* Top bar: the card's split carries into it */
+.bar { position: relative; z-index: 30; display: grid; grid-template-columns: var(--panel) minmax(0, 1fr); min-height: 80px; }
+.bar__brand { display: flex; align-items: center; padding-inline: clamp(var(--s5), 4vw, var(--s8)); background: var(--color-navy); color: var(--color-on-navy); --focus: var(--color-coral); }
 .brand { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; font: 700 1.5rem/1 var(--font-display); letter-spacing: -0.01em; text-decoration: none; }
 .brand svg { width: 30px; height: 32px; }
-.bar__nav { display: flex; align-items: center; justify-content: flex-end; gap: var(--s2); }
+.bar__nav { display: flex; align-items: center; justify-content: flex-end; gap: var(--s2); padding-inline: clamp(var(--s5), 4vw, var(--s8)); }
 .bar__nav ul { display: flex; gap: var(--s1); list-style: none; margin: 0; padding: 0; }
 .bar__nav ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); border-radius: var(--r-btn); font: 600 0.9688rem/1 var(--font-display); text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .bar__nav ul a:hover { background: var(--color-paper); } }
 .bar__nav .btn { margin-left: var(--s3); }
 .menu-btn { display: none; }
 
-/* Hero: centred head, then a switcher whose scenes sit on the card's navy band */
-.hero { padding-top: var(--s8); }
-.hero__top { display: grid; justify-items: center; gap: var(--s5); text-align: center; }
-.hero__h { max-width: 16ch; font-size: clamp(2.6rem, 1.3rem + 3.6vw, 4.6rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; }
-.hero__lead { max-width: 52ch; font-size: var(--t-lead); color: var(--color-ink-2); }
-.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
-.showcase { position: relative; margin-top: var(--s8); padding-bottom: var(--s7); }
-.showcase::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56%; background: var(--color-navy); }
-.showcase .container { position: relative; }
-.tabs { display: flex; gap: 4px; width: max-content; max-width: 100%; margin: 0 auto var(--s6); padding: 4px; overflow-x: auto; border-radius: calc(var(--r-btn) + 4px); background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-rule); }
+/* Hero: the card's navy panel makes the promise; the cream side switches between products and services */
+.hero { display: grid; grid-template-columns: var(--panel) minmax(0, 1fr); min-height: min(calc(100svh - 80px), 860px); }
+.hero__panel { display: flex; flex-direction: column; justify-content: center; gap: var(--s5); padding: var(--s8) clamp(var(--s5), 4vw, var(--s8)); }
+.hero__h { font-size: clamp(2.6rem, 1.6rem + 2.4vw, 3.9rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; }
+.hero__lead { max-width: 30ch; font-size: var(--t-lead); color: var(--color-on-navy-2); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s3); }
+.hero__stage { display: flex; flex-direction: column; justify-content: center; padding: var(--s7) clamp(var(--s5), 4vw, var(--s8)); }
+.tabs { display: flex; gap: 4px; width: max-content; max-width: 100%; margin: 0 0 var(--s6); padding: 4px; overflow-x: auto; border-radius: calc(var(--r-btn) + 4px); background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-rule); }
 .tabs[hidden] { display: none; }
 .tabs button { flex: none; min-height: 48px; padding: 0 var(--s5); border: 0; border-radius: var(--r-btn); background: transparent; font: 600 1rem/1 var(--font-display); cursor: pointer; transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease; }
 .tabs button:active { transform: scale(0.97); }
@@ -123,22 +121,22 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 .js .scene.is-on { transition-delay: 0s; }
 .no-js .scene { grid-area: auto; }
 .no-js .scenes { gap: var(--s8); }
-.art { position: relative; height: clamp(300px, 34vw, 460px); }
-.art .shot { position: absolute; left: 8%; bottom: 0; width: 64%; height: 100%; object-fit: cover; object-position: top center; background: var(--color-paper); }
-.art .phone { position: absolute; right: 8%; bottom: -16px; width: 19%; max-height: 86%; object-fit: cover; object-position: top center; border-radius: 18px; box-shadow: var(--shadow-deep); }
-.art--aisle .phone { right: 24%; width: min(24%, 250px); max-height: none; bottom: 0; }
-.q-card { position: absolute; left: 12%; bottom: 14%; width: 34%; display: grid; gap: var(--s3); padding: var(--s5); border-radius: var(--r); background: var(--color-paper); box-shadow: var(--shadow-shot); }
+.art { position: relative; height: clamp(300px, 31vw, 430px); }
+.art .shot { position: absolute; left: 0; bottom: 0; width: 80%; height: auto; max-height: 100%; object-fit: cover; object-position: top center; background: var(--color-paper); }
+.art .phone { position: absolute; right: 0; bottom: -16px; width: 23%; max-height: 86%; object-fit: cover; object-position: top center; border-radius: 18px; box-shadow: var(--shadow-deep); }
+.art--aisle .phone { right: 6%; width: min(24%, 250px); max-height: none; bottom: 0; }
+.q-card { position: absolute; left: 0; bottom: 14%; width: 48%; display: grid; gap: var(--s3); padding: var(--s5); border-radius: var(--r); background: var(--color-paper); box-shadow: var(--shadow-shot); }
 .q-card p { font: 600 1.0625rem/1.3 var(--font-display); }
 .q-card ul { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
 .q-card li { justify-self: end; max-width: 100%; padding: var(--s2) var(--s4); border-radius: 14px 14px 4px 14px; background: var(--color-cream); font-size: var(--t-sm); }
-.svc-grid { position: absolute; left: 8%; right: 8%; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); margin: 0; padding: var(--s4); list-style: none; border-radius: var(--r); background: var(--color-paper); box-shadow: var(--shadow-shot); }
+.svc-grid { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); margin: 0; padding: var(--s4); list-style: none; border-radius: var(--r); background: var(--color-paper); box-shadow: var(--shadow-shot); }
 .svc-grid > li { display: grid; gap: var(--s3); align-content: start; min-height: 132px; padding: var(--s5); border-radius: var(--r-btn); background: var(--color-cream); }
 .svc-grid .svc-name { font: 600 1.25rem/1.15 var(--font-display); letter-spacing: -0.02em; }
 .tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
 .tags li { white-space: nowrap; padding: var(--s1) var(--s3); border-radius: 999px; background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-rule); font-size: 0.875rem; color: var(--color-ink-2); }
-.scene__cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); color: var(--color-on-navy); --focus: var(--color-coral); }
-.scene__cap p { color: var(--color-on-navy-2); }
-.scene__cap b { color: var(--color-on-navy); font-family: var(--font-display); }
+.scene__cap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s3) var(--s5); margin-top: var(--s2); }
+.scene__cap p { color: var(--color-ink-2); }
+.scene__cap b { color: var(--color-ink); font-family: var(--font-display); }
 
 /* Sections */
 .section { padding-block: var(--s10); }
@@ -236,19 +234,21 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 
 /* Tablet and phone */
 @media (max-width: 960px) {
-  .bar { padding-inline: var(--gutter); }
-  .bar__brand { flex: 1; justify-content: space-between; }
+  .bar { grid-template-columns: minmax(0, 1fr); background: var(--color-navy); }
+  .bar__brand { padding-inline: var(--gutter); justify-content: space-between; }
   .bar__nav { position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: var(--s2); padding: var(--s3) var(--gutter) var(--s5); background: var(--color-navy); color: var(--color-on-navy); --focus: var(--color-coral); box-shadow: var(--shadow-menu); }
   .bar__nav.is-open { display: flex; }
   .bar__nav ul { flex-direction: column; }
   .bar__nav ul a { min-height: 48px; padding-inline: 0; font-size: 1.0625rem; }
   .bar__nav .btn { margin: var(--s2) 0 0; }
-  .menu-btn { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s3); border: 0; border-radius: var(--r-btn); background: var(--color-navy); color: var(--color-on-navy); --focus: var(--color-coral); font: 600 0.9375rem/1 var(--font-display); cursor: pointer; transition: transform 160ms var(--ease-out); }
+  .menu-btn { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s3); border: 0; border-radius: var(--r-btn); background: var(--color-navy-line); color: var(--color-on-navy); --focus: var(--color-coral); font: 600 0.9375rem/1 var(--font-display); cursor: pointer; transition: transform 160ms var(--ease-out); }
   .menu-btn:active { transform: scale(0.97); }
   .menu-btn[hidden] { display: none; }
   .no-js .bar__nav { position: static; display: flex; flex-direction: row; flex-wrap: wrap; box-shadow: none; padding-top: 0; }
-  .hero { padding-top: var(--s7); }
-  .showcase { margin-top: var(--s7); }
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hero__panel { padding: var(--s7) var(--gutter) var(--s8); }
+  .hero__stage { padding: var(--s7) var(--gutter) var(--s8); }
+  .tabs { margin-inline: auto; }
   .art { height: auto; aspect-ratio: 16 / 11; }
   .art .shot { left: 0; width: 84%; }
   .art .phone { right: 0; width: 28%; }
@@ -274,6 +274,10 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
   .layers-list li { padding: var(--s5); }
   .tabs button { padding: 0 var(--s3); font-size: 0.9375rem; }
 }
+@media (max-width: 359px) {
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; overflow: visible; }
+  .tabs button { padding: 0 var(--s2); }
+}
 </style>
 </head>
 <body class="no-js">
@@ -283,7 +287,7 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 <header class="bar">
   <div class="bar__brand">
     <a class="brand" href="#top" aria-label="Durlin, home">
-      <svg class="logo" viewBox="8 6 45 48" aria-hidden="true"><path class="band-ink" d="M8 6 H30 A24 24 0 0 1 51.8 20 H8 Z"/><path class="band-coral" d="M14 23 H52.96 A24 24 0 0 1 52.96 37 H14 Z"/><path class="band-ink" d="M8 40 H51.8 A24 24 0 0 1 30 54 H8 Z"/></svg>
+      <svg class="logo" viewBox="8 6 45 48" aria-hidden="true"><path class="band-light" d="M8 6 H30 A24 24 0 0 1 51.8 20 H8 Z"/><path class="band-coral" d="M14 23 H52.96 A24 24 0 0 1 52.96 37 H14 Z"/><path class="band-light" d="M8 40 H51.8 A24 24 0 0 1 30 54 H8 Z"/></svg>
       <span translate="no">Durlin</span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
@@ -301,7 +305,7 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-h">
-    <div class="container hero__top">
+    <div class="hero__panel on-navy">
       <h1 class="hero__h" id="hero-h">Software that runs small businesses.</h1>
       <p class="hero__lead">We built Pulse BI, ClassHQ and Aisle. We can build yours.</p>
       <div class="hero__actions">
@@ -310,8 +314,7 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
       </div>
     </div>
 
-    <div class="showcase">
-      <div class="container">
+    <div class="hero__stage">
         <div class="tabs" role="tablist" aria-label="What we build" hidden>
           <button type="button" role="tab" id="t-pulse" aria-controls="s-pulse" aria-selected="true">Pulse BI</button>
           <button type="button" role="tab" id="t-class" aria-controls="s-class" aria-selected="false" tabindex="-1">ClassHQ</button>
@@ -324,21 +327,21 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
               <img class="shot" src="img/pulse-overview.webp" width="1400" height="1014" alt="Pulse BI owner dashboard for Cedar Home Store, a demo shop: 10 items to reorder and ₹1,55,854 owed by customers." fetchpriority="high">
               <img class="phone" src="img/pulse-phone.webp" width="520" height="657" alt="The same Pulse BI dashboard on a phone.">
             </div>
-            <div class="scene__cap"><p><b>Pulse BI.</b> Your week’s numbers on one screen.</p><a class="link" href="__WA__?text=Hi%20Durlin%2C%20I%27d%20like%20a%20Pulse%20BI%20demo.">Ask for a Pulse BI demo</a></div>
+            <div class="scene__cap"><p><b>Pulse BI.</b> Your week’s numbers on one screen.</p><a class="link" href="__WA__?text=Hi%20Durlin%2C%20I%27d%20like%20a%20Pulse%20BI%20demo.">Ask for a Pulse BI demo on WhatsApp</a></div>
           </div>
           <div class="scene" id="s-class" role="tabpanel" aria-labelledby="t-class">
             <div class="art">
-              <img class="shot" src="img/class-fees.webp" width="1400" height="835" alt="ClassHQ fees screen for Star Academy, a demo academy: ₹27,700 paid for December and four fees to collect." loading="lazy">
-              <img class="phone" src="img/class-tile.webp" width="700" height="873" alt="ClassHQ attendance: 8 of 9 students marked present." loading="lazy">
+              <img class="shot" src="img/class-fees.webp" width="1400" height="835" alt="ClassHQ fees screen for Star Academy, a demo academy: ₹27,700 paid for December and four fees to collect.">
+              <img class="phone" src="img/class-tile.webp" width="700" height="873" alt="ClassHQ attendance: 8 of 9 students marked present.">
             </div>
-            <div class="scene__cap"><p><b>ClassHQ.</b> Attendance and fees for academies.</p><a class="link" href="__WA__?text=Hi%20Durlin%2C%20I%27d%20like%20a%20ClassHQ%20demo.">Ask for a ClassHQ demo</a></div>
+            <div class="scene__cap"><p><b>ClassHQ.</b> Attendance and fees for academies.</p><a class="link" href="__WA__?text=Hi%20Durlin%2C%20I%27d%20like%20a%20ClassHQ%20demo.">Ask for a ClassHQ demo on WhatsApp</a></div>
           </div>
           <div class="scene" id="s-aisle" role="tabpanel" aria-labelledby="t-aisle">
             <div class="art art--aisle">
               <div class="q-card"><p>Questions Aisle answers</p><ul><li>Is the blue kurta in size M?</li><li>Do you deliver on Sunday?</li><li>When do you open?</li></ul></div>
-              <img class="phone" src="img/aisle-whatsapp.webp" width="520" height="910" alt="Aisle chat on WhatsApp: a customer asks about a kurta in size M and Aisle confirms it is in stock at ₹1,200." loading="lazy">
+              <img class="phone" src="img/aisle-whatsapp.webp" width="520" height="910" alt="Aisle chat on WhatsApp: a customer asks about a kurta in size M and Aisle confirms it is in stock at ₹1,200.">
             </div>
-            <div class="scene__cap"><p><b>Aisle.</b> Answers your customers on WhatsApp.</p><a class="link" href="__WA__?text=Hi%20Durlin%2C%20I%27d%20like%20to%20know%20more%20about%20Aisle.">Ask about Aisle</a></div>
+            <div class="scene__cap"><p><b>Aisle.</b> Answers your customers on WhatsApp.</p><a class="link" href="__WA__?text=Hi%20Durlin%2C%20I%27d%20like%20to%20know%20more%20about%20Aisle.">Ask about Aisle on WhatsApp</a></div>
           </div>
           <div class="scene" id="s-svc" role="tabpanel" aria-labelledby="t-svc">
             <div class="art art--svc">
@@ -354,7 +357,6 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
             <div class="scene__cap"><p><b>Services.</b> Six kinds of client work.</p><a class="link" href="#services">See what each one covers</a></div>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
@@ -484,7 +486,7 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 
 <footer class="foot">
   <div class="container">
-    <p><span translate="no">Durlin</span>, software and creative studio.</p>
+    <p><span translate="no">Durlin</span> studio</p>
     <p>© 2026 Durlin</p>
   </div>
 </footer>
