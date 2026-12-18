@@ -17,17 +17,15 @@
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Durlin","url":"https://durlin.app/","description":"A software and creative studio for small businesses. Makers of Pulse BI, ClassHQ and Aisle.","email":"hello@durlin.app","telephone":"+91 99951 10466","areaServed":"IN","address":{"@type":"PostalAddress","addressLocality":"Kochi","addressRegion":"Kerala","addressCountry":"IN"},"sameAs":["https://www.instagram.com/durlinhq/"],"founder":[{"@type":"Person","name":"Aamir Salam","jobTitle":"Co-Founder and Principal Platform Engineer"},{"@type":"Person","name":"Nikhil Kumar"},{"@type":"Person","name":"Bobby George"}]}
 </script>
 <style>
-/* Hallmark · shape: the business card, opened (split hero, products, services, studio, card-back contact) · genre: modern-minimal · theme: custom · job: hire · idea: "The site is the Durlin card opened up: one real product, shown through the three layers the studio builds." · vibe: "exact, calm, technical, made by people"
- * paper: oklch(96% 0.01 80) · accent: oklch(72% 0.14 40) · display: Space Grotesk · body: Manrope · hero: the card's navy panel holds the promise, the cream side holds Pulse BI cut into software, cloud and media strips · nav: split bar continuing the card · footer: one navy line · imagery: the product (real Pulse BI, ClassHQ and Aisle screens, demo data) · signature: the three-layer stage
- * axes: light/grotesk-sans/warm · posture: split · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a product tour can read as a feature list; the stage argues one claim (one studio owns all three layers) and every section after it shows a piece of that claim */
+/* Hallmark · shape: centred stage (hero switcher, products, services, studio, card-back contact) · genre: modern-minimal · theme: custom · job: hire · idea: "One page that shows the studio's own products and services working, in the colours of the Durlin card." · vibe: "exact, calm, technical, made by people"
+ * paper: oklch(96% 0.01 80) · accent: oklch(72% 0.14 40) · display: Space Grotesk · body: Manrope · hero: a centred headline over a tab switcher; each tab shows Pulse BI, ClassHQ, Aisle or the services, set on a navy band · nav: one cream bar, wordmark left, links right · footer: one navy line · imagery: the product (real Pulse BI, ClassHQ and Aisle screens, demo data) · signature: the switcher that puts each product's real screens on the first screen
+ * axes: light/grotesk-sans/warm · posture: centred · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V3 · weakest: V, a centred head over a product stage is a common shape; it stays because the owner chose this concept from three, and the real screens and the card's navy band keep it specific */
 /* Hallmark · waive 26b · no form controls and no aria-disabled anywhere · nothing on the page can be disabled */
 @font-face { font-family: "Space Grotesk"; src: url("data:font/woff2;base64,__F_SG__") format("woff2"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: "Manrope"; src: url("data:font/woff2;base64,__F_MR__") format("woff2"); font-weight: 200 800; font-display: swap; }
 /* The card's ampersand: every "&" on the page is drawn in Archivo. */
 @font-face { font-family: "Amp"; src: url("data:font/woff2;base64,__F_AR__") format("woff2"); font-weight: 100 900; unicode-range: U+0026; font-display: swap; }
-@property --b1 { syntax: "<percentage>"; inherits: true; initial-value: 33.333%; }
-@property --b2 { syntax: "<percentage>"; inherits: true; initial-value: 66.666%; }
 
 :root {
   --color-navy: #252a43; --color-navy-deep: #1c2035; --color-navy-line: #3b4263;
@@ -91,75 +89,56 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 .logo .band-ink { fill: var(--color-navy); }
 .logo .band-coral { fill: var(--color-coral); }
 
-/* Top bar: the card's split carries into it */
-.bar { position: relative; z-index: 30; display: grid; grid-template-columns: var(--panel) 1fr; min-height: 80px; }
-.bar__brand { display: flex; align-items: center; padding-inline: clamp(var(--s5), 4vw, var(--s8)); background: var(--color-navy); color: var(--color-on-navy); --focus: var(--color-coral); }
+/* Top bar */
+.bar { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--s5); min-height: 80px; padding-inline: clamp(var(--s5), 4vw, var(--s8)); }
+.bar__brand { display: flex; align-items: center; }
 .brand { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; font: 700 1.5rem/1 var(--font-display); letter-spacing: -0.01em; text-decoration: none; }
 .brand svg { width: 30px; height: 32px; }
-.bar__nav { display: flex; align-items: center; justify-content: flex-end; gap: var(--s2); padding-inline: clamp(var(--s5), 4vw, var(--s8)); }
+.bar__nav { display: flex; align-items: center; justify-content: flex-end; gap: var(--s2); }
 .bar__nav ul { display: flex; gap: var(--s1); list-style: none; margin: 0; padding: 0; }
 .bar__nav ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); border-radius: var(--r-btn); font: 600 0.9688rem/1 var(--font-display); text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .bar__nav ul a:hover { background: var(--color-paper); } }
 .bar__nav .btn { margin-left: var(--s3); }
 .menu-btn { display: none; }
 
-/* Hero */
-.hero { display: grid; grid-template-columns: var(--panel) minmax(0, 1fr); min-height: min(calc(100svh - 80px), 900px); }
-.hero__panel { display: flex; flex-direction: column; justify-content: center; gap: var(--s5); padding: var(--s8) clamp(var(--s5), 4vw, var(--s8)); }
-.hero__h { font-size: var(--t-display); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; }
-.hero__lead { max-width: 30ch; font-size: var(--t-lead); color: var(--color-on-navy-2); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s3); }
-.hero__stage { display: flex; flex-direction: column; justify-content: center; padding: var(--s7) clamp(var(--s5), 4vw, var(--s8)); }
-
-/* The stage: one product, three layers. Each layer is the full frame; clip-path shows its strip. */
-.stage { margin: 0; }
-.frame { position: relative; aspect-ratio: 1400 / 1014; overflow: hidden; border-radius: var(--r); background: var(--color-navy); box-shadow: var(--shadow-frame); container-type: inline-size; cursor: pointer; transition: --b1 700ms var(--ease-in-out), --b2 700ms var(--ease-in-out); }
-.frame[data-open="soft"]  { --b1: 86%; --b2: 93%; }
-.frame[data-open="cloud"] { --b1: 7%; --b2: 93%; }
-.frame[data-open="media"] { --b1: 7%; --b2: 14%; }
-.frame[data-open="closed"] { --b1: 100%; --b2: 100%; }
-.layer { position: absolute; inset: 0; }
-.l-soft  { clip-path: inset(0 calc(100% - var(--b1)) 0 0); background: var(--color-paper); }
-.l-cloud { clip-path: inset(0 calc(100% - var(--b2)) 0 var(--b1)); background: var(--color-navy); }
-.l-media { clip-path: inset(0 0 0 var(--b2)); background: var(--color-coral); }
-.l-soft img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-.cut { position: absolute; inset: 0; pointer-events: none; }
-.cut::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: var(--color-coral); }
-.c1 { transform: translateX(var(--b1)); }
-.c2 { transform: translateX(var(--b2)); }
-.c2::before { background: var(--color-navy); }
-
-/* Cloud layer: how the product runs. Drawn in the frame's own coordinates. */
-.l-cloud svg { width: 100%; height: 100%; }
-.l-cloud .wire { fill: none; stroke: var(--color-navy-line); stroke-width: 4; }
-.l-cloud .wire--hot { stroke: var(--color-coral); }
-.l-cloud .node { fill: var(--color-navy-deep); stroke: var(--color-navy-line); stroke-width: 3; }
-.l-cloud .node--app { fill: var(--color-coral); stroke: var(--color-coral); }
-.l-cloud text { font-family: var(--font-display); font-size: 34px; font-weight: 600; fill: var(--color-on-navy); }
-.l-cloud .node--app + text { fill: var(--color-navy); }
-.l-cloud .note { font-family: var(--font-body); font-size: 26px; font-weight: 500; fill: var(--color-on-navy-2); }
-
-/* Media layer: the launch film for the same product */
-.l-media { color: var(--color-navy); }
-.film { position: absolute; inset: 7% 5% 31% 19%; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 4cqw; align-items: center; }
-.film__title { font: 700 5.6cqw/1 var(--font-display); letter-spacing: -0.03em; }
-.film__shot { justify-self: end; width: 100%; max-width: 30cqw; border-radius: 2.2cqw; box-shadow: var(--shadow-lift); }
-.track { position: absolute; left: 19%; right: 5%; bottom: 7%; height: 19%; display: grid; grid-template-rows: repeat(3, 1fr); gap: 0.9cqw; }
-.track div { position: relative; border-radius: 0.8cqw; background: var(--color-navy-a14); }
-.track span { position: absolute; top: 0; bottom: 0; border-radius: 0.8cqw; background: var(--color-navy); }
-.track div:nth-child(2) span { background: var(--color-cream); }
-.track div:nth-child(3) span { background: var(--color-navy-a45); }
-.track i { position: absolute; top: -1.5cqw; bottom: -1.5cqw; left: 38%; width: 0.5cqw; border-radius: 1cqw; background: var(--color-cream); }
-
-.stage__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); margin-top: var(--s5); }
-.layers { display: flex; gap: var(--s2); padding: 4px; border-radius: calc(var(--r-btn) + 4px); background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-rule); }
-.layers[hidden] { display: none; }
-.layers button { min-height: 44px; padding: 0 var(--s4); border: 0; border-radius: var(--r-btn); background: transparent; font: 600 0.9688rem/1 var(--font-display); cursor: pointer; transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease; }
-.layers button:active { transform: scale(0.97); }
-.layers button[aria-pressed="true"] { background: var(--color-navy); color: var(--color-on-navy); }
-@media (hover: hover) and (pointer: fine) { .layers button[aria-pressed="false"]:hover { background: var(--color-cream); } }
-.stage__cap { flex: 1 1 260px; min-height: 3.2em; font-size: var(--t-sm); color: var(--color-ink-2); }
-.stage__cap b { color: var(--color-ink); font-family: var(--font-display); }
+/* Hero: centred head, then a switcher whose scenes sit on the card's navy band */
+.hero { padding-top: var(--s8); }
+.hero__top { display: grid; justify-items: center; gap: var(--s5); text-align: center; }
+.hero__h { max-width: 16ch; font-size: clamp(2.6rem, 1.3rem + 3.6vw, 4.6rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; }
+.hero__lead { max-width: 52ch; font-size: var(--t-lead); color: var(--color-ink-2); }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
+.showcase { position: relative; margin-top: var(--s8); padding-bottom: var(--s7); }
+.showcase::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56%; background: var(--color-navy); }
+.showcase .container { position: relative; }
+.tabs { display: flex; gap: 4px; width: max-content; max-width: 100%; margin: 0 auto var(--s6); padding: 4px; overflow-x: auto; border-radius: calc(var(--r-btn) + 4px); background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-rule); }
+.tabs[hidden] { display: none; }
+.tabs button { flex: none; min-height: 48px; padding: 0 var(--s5); border: 0; border-radius: var(--r-btn); background: transparent; font: 600 1rem/1 var(--font-display); cursor: pointer; transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease; }
+.tabs button:active { transform: scale(0.97); }
+.tabs button[aria-selected="true"] { background: var(--color-navy); color: var(--color-on-navy); }
+@media (hover: hover) and (pointer: fine) { .tabs button[aria-selected="false"]:hover { background: var(--color-cream); } }
+.scenes { display: grid; }
+.scene { grid-area: 1 / 1; display: grid; gap: var(--s6); align-content: end; }
+.js .scene { transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out), visibility 0s linear 260ms; }
+.js .scene:not(.is-on) { opacity: 0; transform: translateY(8px); visibility: hidden; }
+.js .scene.is-on { transition-delay: 0s; }
+.no-js .scene { grid-area: auto; }
+.no-js .scenes { gap: var(--s8); }
+.art { position: relative; height: clamp(300px, 34vw, 460px); }
+.art .shot { position: absolute; left: 8%; bottom: 0; width: 64%; height: 100%; object-fit: cover; object-position: top center; background: var(--color-paper); }
+.art .phone { position: absolute; right: 8%; bottom: -16px; width: 19%; max-height: 86%; object-fit: cover; object-position: top center; border-radius: 18px; box-shadow: var(--shadow-deep); }
+.art--aisle .phone { right: 24%; width: min(24%, 250px); max-height: none; bottom: 0; }
+.q-card { position: absolute; left: 12%; bottom: 14%; width: 34%; display: grid; gap: var(--s3); padding: var(--s5); border-radius: var(--r); background: var(--color-paper); box-shadow: var(--shadow-shot); }
+.q-card p { font: 600 1.0625rem/1.3 var(--font-display); }
+.q-card ul { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.q-card li { justify-self: end; max-width: 100%; padding: var(--s2) var(--s4); border-radius: 14px 14px 4px 14px; background: var(--color-cream); font-size: var(--t-sm); }
+.svc-grid { position: absolute; left: 8%; right: 8%; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); margin: 0; padding: var(--s4); list-style: none; border-radius: var(--r); background: var(--color-paper); box-shadow: var(--shadow-shot); }
+.svc-grid > li { display: grid; gap: var(--s3); align-content: start; min-height: 132px; padding: var(--s5); border-radius: var(--r-btn); background: var(--color-cream); }
+.svc-grid .svc-name { font: 600 1.25rem/1.15 var(--font-display); letter-spacing: -0.02em; }
+.tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.tags li { white-space: nowrap; padding: var(--s1) var(--s3); border-radius: 999px; background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-rule); font-size: 0.875rem; color: var(--color-ink-2); }
+.scene__cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); color: var(--color-on-navy); --focus: var(--color-coral); }
+.scene__cap p { color: var(--color-on-navy-2); }
+.scene__cap b { color: var(--color-on-navy); font-family: var(--font-display); }
 
 /* Sections */
 .section { padding-block: var(--s10); }
@@ -203,13 +182,14 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 .band .product__name, .band .product__note { color: var(--color-on-navy-2); }
 .band .phone-big { width: min(100%, 340px); justify-self: center; border-radius: 22px; box-shadow: var(--shadow-deep); }
 
-/* Services */
-.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s7) var(--s6); margin: 0; padding: 0; list-style: none; }
-.services li { display: grid; gap: var(--s2); align-content: start; padding-top: var(--s4); border-top: 3px solid var(--color-navy); }
-.services li:nth-child(2) { border-top-color: var(--color-coral); }
+/* Services, as on the main site: name, line, tags; the last card asks for the problem */
+.services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); margin: 0; padding: 0; list-style: none; }
+.services > li { display: grid; gap: var(--s3); align-content: start; padding: var(--s5); border-radius: var(--r); background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-rule); }
 .services h3 { font-size: var(--t-h3); }
 .services p { color: var(--color-ink-2); }
-.services__ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); margin-top: var(--s8); }
+.services .svc-ask { grid-column: span 2; align-content: center; background: var(--color-navy); color: var(--color-on-navy); box-shadow: none; --focus: var(--color-coral); }
+.services .svc-ask p { color: var(--color-on-navy-2); }
+.services .svc-ask .btn { justify-self: start; }
 
 /* Studio: three founders, one layer each, set like the logo's bands */
 .layers-list { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; }
@@ -248,27 +228,36 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 .js .rise.is-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .frame { transition: none; }
+  .js .scene { transition: opacity 200ms ease, visibility 0s linear 200ms; }
+  .js .scene:not(.is-on) { transform: none; }
   .js .rise { transform: none; transition: opacity 300ms ease; }
-  .btn, .layers button, .ask__qs button, .qr { transition: none; }
+  .btn, .tabs button, .ask__qs button, .qr { transition: none; }
 }
 
 /* Tablet and phone */
 @media (max-width: 960px) {
-  .bar { grid-template-columns: 1fr; background: var(--color-navy); }
-  .bar__brand { padding-inline: var(--gutter); justify-content: space-between; }
+  .bar { padding-inline: var(--gutter); }
+  .bar__brand { flex: 1; justify-content: space-between; }
   .bar__nav { position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: var(--s2); padding: var(--s3) var(--gutter) var(--s5); background: var(--color-navy); color: var(--color-on-navy); --focus: var(--color-coral); box-shadow: var(--shadow-menu); }
   .bar__nav.is-open { display: flex; }
   .bar__nav ul { flex-direction: column; }
   .bar__nav ul a { min-height: 48px; padding-inline: 0; font-size: 1.0625rem; }
   .bar__nav .btn { margin: var(--s2) 0 0; }
-  .menu-btn { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s3); border: 0; border-radius: var(--r-btn); background: var(--color-navy-line); font: 600 0.9375rem/1 var(--font-display); cursor: pointer; transition: transform 160ms var(--ease-out); }
+  .menu-btn { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s3); border: 0; border-radius: var(--r-btn); background: var(--color-navy); color: var(--color-on-navy); --focus: var(--color-coral); font: 600 0.9375rem/1 var(--font-display); cursor: pointer; transition: transform 160ms var(--ease-out); }
   .menu-btn:active { transform: scale(0.97); }
   .menu-btn[hidden] { display: none; }
   .no-js .bar__nav { position: static; display: flex; flex-direction: row; flex-wrap: wrap; box-shadow: none; padding-top: 0; }
-  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .hero__panel { padding: var(--s7) var(--gutter) var(--s8); }
-  .hero__stage { padding: var(--s7) var(--gutter) var(--s8); }
+  .hero { padding-top: var(--s7); }
+  .showcase { margin-top: var(--s7); }
+  .art { height: auto; aspect-ratio: 16 / 11; }
+  .art .shot { left: 0; width: 84%; }
+  .art .phone { right: 0; width: 28%; }
+  .art--aisle, .art--svc { aspect-ratio: auto; display: grid; gap: var(--s4); justify-items: center; }
+  .art--aisle .q-card, .art--aisle .phone, .svc-grid { position: static; width: 100%; }
+  .art--aisle .phone { width: min(70%, 260px); }
+  .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .js .scene:not(.is-on) { display: none; }
+  .scene { align-content: start; }
   .product, .product--flip, .band .product { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
   .product--flip .product__text { order: 0; }
   .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -278,12 +267,12 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 @media (max-width: 560px) {
   :root { --gutter: 20px; }
   .section { padding-block: var(--s9); }
-  .services { grid-template-columns: 1fr; gap: var(--s6); }
+  .services { grid-template-columns: minmax(0, 1fr); }
+  .services .svc-ask { grid-column: auto; }
+  .svc-grid > li { min-height: 0; padding: var(--s4); }
   .layers-list li:nth-child(2) { margin-left: var(--s5); }
   .layers-list li { padding: var(--s5); }
-  .stage__bar { flex-direction: column; align-items: stretch; }
-  .layers { justify-content: space-between; }
-  .layers button { flex: 1; padding: 0 var(--s2); }
+  .tabs button { padding: 0 var(--s3); font-size: 0.9375rem; }
 }
 </style>
 </head>
@@ -294,7 +283,7 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 <header class="bar">
   <div class="bar__brand">
     <a class="brand" href="#top" aria-label="Durlin, home">
-      <svg class="logo" viewBox="8 6 45 48" aria-hidden="true"><path class="band-light" d="M8 6 H30 A24 24 0 0 1 51.8 20 H8 Z"/><path class="band-coral" d="M14 23 H52.96 A24 24 0 0 1 52.96 37 H14 Z"/><path class="band-light" d="M8 40 H51.8 A24 24 0 0 1 30 54 H8 Z"/></svg>
+      <svg class="logo" viewBox="8 6 45 48" aria-hidden="true"><path class="band-ink" d="M8 6 H30 A24 24 0 0 1 51.8 20 H8 Z"/><path class="band-coral" d="M14 23 H52.96 A24 24 0 0 1 52.96 37 H14 Z"/><path class="band-ink" d="M8 40 H51.8 A24 24 0 0 1 30 54 H8 Z"/></svg>
       <span translate="no">Durlin</span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
@@ -312,63 +301,60 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-h">
-    <div class="hero__panel on-navy">
-      <h1 class="hero__h" id="hero-h">Built, run and shown by one studio.</h1>
-      <p class="hero__lead">Software for small businesses, kept online and explained to your customers.</p>
+    <div class="container hero__top">
+      <h1 class="hero__h" id="hero-h">Software that runs small businesses.</h1>
+      <p class="hero__lead">We built Pulse BI, ClassHQ and Aisle. We can build yours.</p>
       <div class="hero__actions">
         <a class="btn btn--coral" href="__WA__?text=Hi%20Durlin%2C%20I%27d%20like%20to%20talk%20about%20a%20project.">WhatsApp a founder</a>
-        <a class="btn btn--line" href="#work">See our products</a>
+        <a class="btn btn--line" href="#services">See our services</a>
       </div>
     </div>
 
-    <div class="hero__stage">
-      <figure class="stage">
-        <div class="frame" id="frame" data-open="rest">
-          <div class="layer l-soft">
-            <img src="img/pulse-overview.webp" width="1400" height="1014" alt="Pulse BI owner dashboard for Cedar Home Store, a demo shop: 10 items to reorder, ₹1,55,854 owed by customers, and reorder alerts." fetchpriority="high">
-          </div>
-          <div class="layer l-cloud">
-            <svg viewBox="0 0 1400 1014" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="cloud-t">
-              <title id="cloud-t">How Pulse BI runs: the owner opens it in a browser or on WhatsApp; the app reads the shop’s sales and purchase records and asks a local AI model; a delivery pipeline ships updates and monitoring watches it.</title>
-              <path class="wire" d="M360 250 H520"/>
-              <path class="wire" d="M360 470 H520"/>
-              <path class="wire wire--hot" d="M880 360 H1010"/>
-              <path class="wire wire--hot" d="M880 360 C940 360 950 590 1010 590"/>
-              <path class="wire" d="M700 760 V470"/>
-              <path class="wire" d="M1130 760 C1130 690 960 690 880 420"/>
-              <rect class="node" x="120" y="190" width="240" height="120" rx="20"/><text x="152" y="262">Browser</text>
-              <rect class="node" x="120" y="410" width="240" height="120" rx="20"/><text x="152" y="482">WhatsApp</text>
-              <rect class="node node--app" x="520" y="250" width="360" height="220" rx="24"/><text x="562" y="372">Pulse BI app</text>
-              <rect class="node" x="1010" y="290" width="270" height="140" rx="20"/><text x="1040" y="352">Sales and</text><text x="1040" y="396">purchases</text>
-              <rect class="node" x="1010" y="530" width="270" height="120" rx="20"/><text x="1040" y="602">Local AI</text>
-              <rect class="node" x="540" y="760" width="320" height="120" rx="20"/><text x="572" y="832">Delivery</text>
-              <rect class="node" x="970" y="760" width="310" height="120" rx="20"/><text x="1002" y="832">Monitoring</text>
-              <text class="note" x="700" y="150" text-anchor="middle">How it runs</text>
-            </svg>
-          </div>
-          <div class="layer l-media" aria-hidden="true">
-            <div class="film">
-              <p class="film__title">Your week’s numbers on one screen.</p>
-              <img class="film__shot" src="img/pulse-phone.webp" width="520" height="657" alt="">
-            </div>
-            <div class="track">
-              <div><span style="left:0;width:34%"></span><span style="left:36%;width:40%"></span><span style="left:78%;width:22%"></span></div>
-              <div><span style="left:8%;width:26%"></span><span style="left:52%;width:22%"></span></div>
-              <div><span style="left:0;width:100%"></span></div>
-              <i></i>
-            </div>
-          </div>
-          <span class="cut c1"></span><span class="cut c2"></span>
+    <div class="showcase">
+      <div class="container">
+        <div class="tabs" role="tablist" aria-label="What we build" hidden>
+          <button type="button" role="tab" id="t-pulse" aria-controls="s-pulse" aria-selected="true">Pulse BI</button>
+          <button type="button" role="tab" id="t-class" aria-controls="s-class" aria-selected="false" tabindex="-1">ClassHQ</button>
+          <button type="button" role="tab" id="t-aisle" aria-controls="s-aisle" aria-selected="false" tabindex="-1">Aisle</button>
+          <button type="button" role="tab" id="t-svc" aria-controls="s-svc" aria-selected="false" tabindex="-1">Services</button>
         </div>
-        <figcaption class="stage__bar">
-          <div class="layers" role="group" aria-label="Open a layer" hidden>
-            <button type="button" aria-pressed="false" data-layer="soft">Software</button>
-            <button type="button" aria-pressed="false" data-layer="cloud">Cloud</button>
-            <button type="button" aria-pressed="false" data-layer="media">Media</button>
+        <div class="scenes">
+          <div class="scene is-on" id="s-pulse" role="tabpanel" aria-labelledby="t-pulse">
+            <div class="art">
+              <img class="shot" src="img/pulse-overview.webp" width="1400" height="1014" alt="Pulse BI owner dashboard for Cedar Home Store, a demo shop: 10 items to reorder and ₹1,55,854 owed by customers." fetchpriority="high">
+              <img class="phone" src="img/pulse-phone.webp" width="520" height="657" alt="The same Pulse BI dashboard on a phone.">
+            </div>
+            <div class="scene__cap"><p><b>Pulse BI.</b> Your week’s numbers on one screen.</p><a class="link" href="__WA__?text=Hi%20Durlin%2C%20I%27d%20like%20a%20Pulse%20BI%20demo.">Ask for a Pulse BI demo</a></div>
           </div>
-          <p class="stage__cap" id="cap" aria-live="polite"><b>Pulse BI, cut three ways.</b> The app, its cloud and its launch film, from one studio.</p>
-        </figcaption>
-      </figure>
+          <div class="scene" id="s-class" role="tabpanel" aria-labelledby="t-class">
+            <div class="art">
+              <img class="shot" src="img/class-fees.webp" width="1400" height="835" alt="ClassHQ fees screen for Star Academy, a demo academy: ₹27,700 paid for December and four fees to collect." loading="lazy">
+              <img class="phone" src="img/class-tile.webp" width="700" height="873" alt="ClassHQ attendance: 8 of 9 students marked present." loading="lazy">
+            </div>
+            <div class="scene__cap"><p><b>ClassHQ.</b> Attendance and fees for academies.</p><a class="link" href="__WA__?text=Hi%20Durlin%2C%20I%27d%20like%20a%20ClassHQ%20demo.">Ask for a ClassHQ demo</a></div>
+          </div>
+          <div class="scene" id="s-aisle" role="tabpanel" aria-labelledby="t-aisle">
+            <div class="art art--aisle">
+              <div class="q-card"><p>Questions Aisle answers</p><ul><li>Is the blue kurta in size M?</li><li>Do you deliver on Sunday?</li><li>When do you open?</li></ul></div>
+              <img class="phone" src="img/aisle-whatsapp.webp" width="520" height="910" alt="Aisle chat on WhatsApp: a customer asks about a kurta in size M and Aisle confirms it is in stock at ₹1,200." loading="lazy">
+            </div>
+            <div class="scene__cap"><p><b>Aisle.</b> Answers your customers on WhatsApp.</p><a class="link" href="__WA__?text=Hi%20Durlin%2C%20I%27d%20like%20to%20know%20more%20about%20Aisle.">Ask about Aisle</a></div>
+          </div>
+          <div class="scene" id="s-svc" role="tabpanel" aria-labelledby="t-svc">
+            <div class="art art--svc">
+              <ul class="svc-grid">
+                <li><p class="svc-name">Websites</p><ul class="tags"><li>Business sites</li><li>Online shops</li></ul></li>
+                <li><p class="svc-name">Business automation</p><ul class="tags"><li>Invoices</li><li>Reminders</li></ul></li>
+                <li><p class="svc-name">AI agents for business</p><ul class="tags"><li>WhatsApp</li><li>Your documents</li></ul></li>
+                <li><p class="svc-name">App development</p><ul class="tags"><li>Dashboards</li></ul></li>
+                <li><p class="svc-name">Marketing</p><ul class="tags"><li>Social posts</li><li>Ads</li></ul></li>
+                <li><p class="svc-name">Creative and media</p><ul class="tags"><li>Launch films</li><li>Product videos</li></ul></li>
+              </ul>
+            </div>
+            <div class="scene__cap"><p><b>Services.</b> Six kinds of client work.</p><a class="link" href="#services">See what each one covers</a></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -376,14 +362,14 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
     <div class="container">
       <div class="head rise">
         <h2 id="work-h">Three products we built and run.</h2>
-        <p>We build the same for clients. Screens use demo data.</p>
+        <p>Screens use demo data.</p>
       </div>
 
       <article class="product rise" aria-labelledby="pulse-h">
         <div class="product__text">
           <p class="product__name">Pulse BI and Ask Pulse</p>
           <h3 id="pulse-h">Ask your dashboard why.</h3>
-          <p>Pulse BI reads your sales and purchase records and shows sales, margin, stock to reorder and money owed. Ask Pulse answers questions about them on WhatsApp or the web.</p>
+          <p>Sales, margin, stock to reorder and money owed, from your own records. Ask Pulse answers questions about them on WhatsApp.</p>
           <div class="ask">
             <div class="ask__qs" role="group" aria-label="Try a question" hidden>
               <button type="button" aria-pressed="true" data-q="0">Why is margin down?</button>
@@ -419,7 +405,7 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
         <div class="product__text">
           <p class="product__name">ClassHQ</p>
           <h3 id="class-h">Run your academy smarter.</h3>
-          <p>Attendance, students and fees in one place for academies and coaching centres, with fee reminders sent on WhatsApp.</p>
+          <p>Attendance, students and fees in one place, with fee reminders on WhatsApp.</p>
           <p class="product__note">In use at a dance academy in Kerala. Screens show a demo academy.</p>
           <p><a class="link" href="__WA__?text=Hi%20Durlin%2C%20I%27d%20like%20a%20ClassHQ%20demo.">Ask for a ClassHQ demo</a></p>
         </div>
@@ -437,7 +423,7 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
         <div class="product__text">
           <p class="product__name">Aisle</p>
           <h3 id="aisle-h">Your shop answers on WhatsApp, day or night.</h3>
-          <p>Aisle replies to customer questions about stock, delivery and opening hours from your own catalogue and policies.</p>
+          <p>Stock, delivery and opening hours, answered from your own catalogue and policies.</p>
           <p class="product__note">Sample chat with a demo shop.</p>
           <p><a class="btn btn--coral" href="__WA__?text=Hi%20Durlin%2C%20I%27d%20like%20to%20know%20more%20about%20Aisle.">Ask about Aisle</a></p>
         </div>
@@ -453,17 +439,14 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
         <p>A founder runs every project.</p>
       </div>
       <ul class="services">
-        <li><h3>Websites</h3><p>Fast, mobile-first sites that send enquiries to your WhatsApp.</p></li>
-        <li><h3>AI agents for business</h3><p>Agents that answer customers and handle routine tasks.</p></li>
+        <li><h3>Websites</h3><p>Fast, mobile-first sites that send enquiries to your WhatsApp.</p><ul class="tags"><li>Business sites</li><li>Online shops</li></ul></li>
         <li><h3>Business automation</h3><p>Invoices, reminders and reports handled by software.</p></li>
-        <li><h3>App development</h3><p>Web and mobile apps built around your team, like ClassHQ.</p></li>
+        <li><h3>AI agents for business</h3><p>Agents that answer customers and handle routine tasks.</p><ul class="tags"><li>WhatsApp</li><li>Your documents</li></ul></li>
+        <li><h3>App development</h3><p>Web and mobile apps built around your team, like ClassHQ.</p><ul class="tags"><li>Dashboards</li></ul></li>
         <li><h3>Marketing</h3><p>Social posts, ads and a plan to keep you posting.</p></li>
-        <li><h3>Creative and media</h3><p>Launch films, product videos and brand visuals that explain what you sell.</p></li>
+        <li><h3>Creative and media</h3><p>Product videos and brand visuals that explain what you sell.</p><ul class="tags"><li>Launch films</li><li>Product videos</li></ul></li>
+        <li class="svc-ask"><h3>Not sure what you need?</h3><p>A founder replies.</p><a class="btn btn--coral" href="__WA__?text=Hi%20Durlin%2C%20here%27s%20the%20problem%20I%27m%20trying%20to%20solve%3A%20">Describe your problem</a></li>
       </ul>
-      <div class="services__ask">
-        <p>Not sure what you need? Tell us the problem.</p>
-        <a class="btn btn--line" href="__WA__?text=Hi%20Durlin%2C%20here%27s%20the%20problem%20I%27m%20trying%20to%20solve%3A%20">Describe your problem</a>
-      </div>
     </div>
   </section>
 
@@ -471,7 +454,6 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
     <div class="container">
       <div class="head rise">
         <h2 id="studio-h">Three founders, one layer each.</h2>
-        <p>You work with the people who build your product.</p>
       </div>
       <ul class="layers-list">
         <li><h3>Platform engineering</h3><p>The cloud your product runs on, watched after launch.</p><p class="who">Aamir Salam<small>Kochi</small></p></li>
@@ -509,8 +491,6 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 
 <script>
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   // Menu (phones and tablets)
   const menuBtn = document.querySelector('.menu-btn');
   const nav = document.getElementById('nav');
@@ -520,38 +500,30 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
   nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
 
-  // The stage
-  const frame = document.getElementById('frame');
-  const group = document.querySelector('.layers');
-  const btns = [...group.querySelectorAll('button')];
-  const cap = document.getElementById('cap');
-  const caps = {
-    rest: '<b>Pulse BI, cut three ways.</b> The app, its cloud and its launch film, from one studio.',
-    soft: '<b>Software.</b> The dashboard a shop owner opens each morning: sales, margin, stock and money owed.',
-    cloud: '<b>Cloud.</b> Where it runs, how updates ship and what watches it after launch. Your figures stay with a local AI model.',
-    media: '<b>Media.</b> The film that shows your customers what the product does.'
+  // Hero switcher: tabs with arrow-key movement; hidden scenes are inert
+  const tablist = document.querySelector('.tabs');
+  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  const select = (tab, focus) => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      panel.classList.toggle('is-on', on);
+      panel.inert = !on;
+    });
+    if (focus) tab.focus();
   };
-  const open = layer => {
-    const same = frame.dataset.open === layer;
-    const next = same ? 'rest' : layer;
-    frame.dataset.open = next;
-    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layer === next)));
-    cap.innerHTML = caps[next];
-  };
-  group.hidden = false;
-  btns.forEach(b => b.addEventListener('click', () => open(b.dataset.layer)));
-  frame.addEventListener('click', e => {
-    const r = frame.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width * 100;
-    const s = getComputedStyle(frame);
-    const b1 = parseFloat(s.getPropertyValue('--b1')), b2 = parseFloat(s.getPropertyValue('--b2'));
-    open(x < b1 ? 'soft' : x < b2 ? 'cloud' : 'media');
+  tablist.hidden = false;
+  select(tabs[0], false);
+  tablist.addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (t) select(t, false); });
+  tablist.addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    select(tabs[(next + tabs.length) % tabs.length], true);
   });
-  // Once, on load: the dashboard opens into its three layers.
-  if (!reduce) {
-    frame.dataset.open = 'closed';
-    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { if (frame.dataset.open === 'closed') frame.dataset.open = 'rest'; }, 500)));
-  }
 
   // Ask Pulse demo
   const qs = document.querySelector('.ask__qs');
