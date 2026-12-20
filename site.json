@@ -1,10 +1,12 @@
 {
-  "home": "site1",
-  "products": "site2",
+  "home": "site5",
+  "products": "site6",
   "sites": {
     "site1": "studio-site",
     "site2": "products-site",
     "site3": "products-site-v2",
-    "site4": "tech-site"
+    "site4": "tech-site",
+    "site5": "engineering-site",
+    "site6": "engineering-products"
   }
 }
