@@ -56,9 +56,10 @@ for key, folder in sites.items():
 for f in ('brand/favicon.ico', 'brand/favicon.svg', '404.html'):
     shutil.copy(f, 'dist')
 
-# The /siteN copies are options to compare, so search engines only index the home page.
+# The /siteN copies are options to compare, so search engines index only the home page
+# and the live products page.
 headers = open('_headers', encoding='utf-8').read().rstrip() + '\n'
-headers += ''.join(f'\n/{key}/*\n  X-Robots-Tag: noindex\n' for key in sites)
+headers += ''.join(f'\n/{key}/*\n  X-Robots-Tag: noindex\n' for key in sites if key != cfg['products'])
 open('dist/_headers', 'w', encoding='utf-8').write(headers)
 
 redirects = [f'/products /{cfg["products"]}/ 302', f'/products/* /{cfg["products"]}/ 302']
@@ -71,6 +72,6 @@ open('dist/_redirects', 'w').write('\n'.join(redirects) + '\n')
 open('dist/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
 open('dist/sitemap.xml', 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-    f'<url><loc>{BASE}</loc></url></urlset>\n')
+    f'<url><loc>{BASE}</loc></url><url><loc>{BASE}{cfg["products"]}/</loc></url></urlset>\n')
 print('dist/ ready: / = ' + cfg['home'] + ', /products -> ' + cfg['products'] + ', '
       + ', '.join(f'/{k} = {v}' for k, v in sites.items()))
