@@ -11,9 +11,16 @@
 <meta property="og:title" content="Durlin products: Pulse BI, ClassHQ and Aisle">
 <meta property="og:description" content="Pulse BI dashboards with Ask Pulse, ClassHQ for academies, and Aisle, a WhatsApp assistant. Built and run by Durlin.">
 <meta property="og:image" content="https://durlin.app/og.png">
+<meta property="og:site_name" content="Durlin">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:alt" content="Durlin products: Pulse BI, ClassHQ and Aisle">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Durlin products: Pulse BI, ClassHQ and Aisle">
+<meta name="twitter:description" content="Pulse BI dashboards with Ask Pulse, ClassHQ for academies, and Aisle, a WhatsApp assistant. Built and run by Durlin.">
+<meta name="twitter:image" content="https://durlin.app/og.png">
+<meta name="robots" content="max-image-preview:large">
 <meta name="claude:search" content="Products page for Durlin: Pulse BI owner dashboard with Ask Pulse, ClassHQ academy attendance and fees, and Aisle, a WhatsApp assistant with a tap-to-try sample chat; client work and a demo request. Neo-brutalist, playful, retro-modern look with thick ink outlines, hard shadows and pastel blocks.">
 <meta name="description" content="Pulse BI dashboards with Ask Pulse, ClassHQ for academies, and Aisle, a WhatsApp assistant. Built and run by Durlin.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 6 H30 A24 24 0 0 1 51.8 20 H8 Z' fill='%232f49ad'/%3E%3Cpath d='M14 23 H52.96 A24 24 0 0 1 52.96 37 H14 Z' fill='%23e8633c'/%3E%3Cpath d='M8 40 H51.8 A24 24 0 0 1 30 54 H8 Z' fill='%232f49ad'/%3E%3C/svg%3E">
@@ -26,16 +33,121 @@
       "@id": "https://durlin.app/#organization",
       "name": "Durlin",
       "url": "https://durlin.app/",
-      "logo": "https://durlin.app/favicon.svg",
-      "description": "AI agents, LLM solutions, data and cloud engineering for businesses.",
-      "sameAs": ["https://www.instagram.com/durlinhq/"],
-      "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "telephone": "+91 99951 10466", "url": "https://wa.me/919995110466" }
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://durlin.app/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://durlin.app/og.png",
+      "description": "Durlin designs, builds and runs AI agents and LLM solutions for businesses, with the data and cloud engineering underneath.",
+      "email": "hello@durlin.app",
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Aamir Salam"
+        },
+        {
+          "@type": "Person",
+          "name": "Nikhil Kumar"
+        },
+        {
+          "@type": "Person",
+          "name": "Bobby George"
+        }
+      ],
+      "knowsAbout": [
+        "AI agents",
+        "Large language models",
+        "Business automation",
+        "Data analytics",
+        "Cloud engineering",
+        "Platform engineering",
+        "Application support"
+      ],
+      "sameAs": [
+        "https://www.instagram.com/durlinhq/"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": "+91 99951 10466",
+        "email": "hello@durlin.app",
+        "url": "https://wa.me/919995110466",
+        "availableLanguage": [
+          "English",
+          "Malayalam"
+        ]
+      }
     },
     {
       "@type": "WebSite",
+      "@id": "https://durlin.app/#website",
       "name": "Durlin",
       "url": "https://durlin.app/",
-      "publisher": { "@id": "https://durlin.app/#organization" }
+      "publisher": {
+        "@id": "https://durlin.app/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Durlin products: Pulse BI, ClassHQ and Aisle",
+      "description": "Pulse BI dashboards with Ask Pulse, ClassHQ for academies, and Aisle, a WhatsApp assistant. Built and run by Durlin.",
+      "url": "https://durlin.app/site6/",
+      "isPartOf": {
+        "@id": "https://durlin.app/#website"
+      },
+      "about": {
+        "@id": "https://durlin.app/#organization"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "name": "Durlin products",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Pulse BI",
+              "description": "A dashboard over sales and stock records, with Ask Pulse, an assistant that answers questions from the figures.",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "Web",
+              "publisher": {
+                "@id": "https://durlin.app/#organization"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "ClassHQ",
+              "description": "Attendance, students, fees and WhatsApp reminders for academies and coaching centres.",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "Web",
+              "publisher": {
+                "@id": "https://durlin.app/#organization"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Aisle",
+              "description": "A WhatsApp assistant that answers customer questions from a business's own catalogue and policies.",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "Web",
+              "publisher": {
+                "@id": "https://durlin.app/#organization"
+              }
+            }
+          }
+        ]
+      }
     }
   ]
 }
