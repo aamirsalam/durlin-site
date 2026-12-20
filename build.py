@@ -38,7 +38,7 @@ def copy_site(folder, dest, url):
     html = re.sub(r'<link rel="icon" href="data:[^"]*">', '<link rel="icon" href="/favicon.ico" sizes="48x48">\n'
                   '<link rel="icon" href="/favicon.svg" type="image/svg+xml">', html)
     open(os.path.join(dest, 'index.html'), 'w', encoding='utf-8', newline='').write(html)
-    for extra in ('img', 'og.png'):
+    for extra in ('img', 'og.png', 'durlin-company-profile.pdf'):
         src = os.path.join(folder, extra)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(dest, extra), dirs_exist_ok=True)
