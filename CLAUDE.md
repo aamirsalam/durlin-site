@@ -65,7 +65,7 @@ Where an older line above disagrees with this section, this section is newer (fo
   deploys (`npx wrangler deploy`). There is no preview gate: a push to `main` is live.
 - `/` = Site 5 (`engineering-site/`), `/products` = Site 6 (`engineering-products/`), set in `site.json`.
   Other sites stay at `/site1` to `/site4`, noindex.
-- Local copy on Aamir's computer: `~/Documents/Projects/durlin-site`.
+- Local copy: Aamir usually keeps projects in `~/Documents/Projects` on his computer.
 
 ### What changed recently and why
 - 20 Dec, PR #1 (d54605d): a contact read the old site as "a retail app". New homepage (Site 5) and products page
