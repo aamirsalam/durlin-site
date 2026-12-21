@@ -60,10 +60,10 @@ def base(headline, sub):
         d.text((56, y), line, font=font('reg', 28), fill='#3a3d4a'); y += 40
     return im, d
 
-im, d = base('Put AI agents to work across your business.',
-             'AI agents and LLM solutions on your own data, with the cloud and data engineering underneath.')
+im, d = base('We take the manual work out of your operations.',
+             'Software that handles invoices, reports and document search, built and run by our engineers.')
 card(d, 720, 186, 420, 330, PAPER3)
-d.text((752, 224), 'Invoice agent', font=font('black', 30), fill=INK)
+d.text((752, 224), 'Invoices', font=font('black', 30), fill=INK)
 d.rounded_rectangle((1018, 222, 1110, 256), 17, fill=BUTTER, outline=INK, width=3)
 d.text((1064, 239), 'Sample', font=font('semi', 18), fill=INK, anchor='mm')
 rows = [('Read 42 invoices', 'Done', MINT), ('Matched to orders', '39', SKY), ('Posted to accounts', 'Done', MINT), ('Price gaps found', '3 for review', PEACH)]
