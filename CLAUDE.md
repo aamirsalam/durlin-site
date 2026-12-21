@@ -54,3 +54,44 @@ Build scripts need only Python 3. Each `index.html` is a single file with fonts 
 - Products site FAQ "Who sets it up?": Aamir hasn't confirmed the answer is true.
 - Before going live: add durlin.app to the WhatsApp forward card, share image and meta tags, `_redirects`, security headers.
 - Aisle's product name was still being chosen at one point. Confirm it's final.
+
+## Work log and handoff (updated 21 Dec 2026)
+
+Written so a fresh Claude session (chat or Claude Code) knows what happened in Aamir's Claude Duet sessions.
+Where an older line above disagrees with this section, this section is newer (for example, durlin.app is bought and live).
+
+### Where things live
+- Live at https://durlin.app on Cloudflare Workers (static assets). Push to `main` builds (`python3 build.py`) and
+  deploys (`npx wrangler deploy`). There is no preview gate: a push to `main` is live.
+- `/` = Site 5 (`engineering-site/`), `/products` = Site 6 (`engineering-products/`), set in `site.json`.
+  Other sites stay at `/site1` to `/site4`, noindex.
+- Local copy on Aamir's computer: `~/Documents/Projects/durlin-site`.
+
+### What changed recently and why
+- 20 Dec, PR #1 (d54605d): a contact read the old site as "a retail app". New homepage (Site 5) and products page
+  (Site 6). No mention of Kerala on the homepage; Aamir's founder card says "Platform engineering".
+- 20 Dec, 48d65e0: products page unhidden from search and added to the sitemap.
+- 20 Dec, 90eda15 (his "improve SEO"): search icons, logo.png + Organization markup, new share images, sitemap
+  lastmod, `/products` 301, old company profile PDF set to noindex.
+- 21 Dec, a0aeb9a: Aamir felt "AI agents" first sounded like an AI-wannabe startup. Headline is now
+  "We take the manual work out of your operations." AI is mentioned only "where it saves time"; service cards are
+  named by outcome (Process automation, Answers from your documents, Reporting and dashboards). New share image.
+- 21 Dec, 9bdf697: LinkedIn company page https://www.linkedin.com/company/durlin/ added to Organization `sameAs`.
+
+### Done outside the repo (21 Dec)
+- Google Search Console (Domain property) set up, sitemap submitted, indexing requested for `/` and `/products`.
+  Bing Webmaster Tools imported from Search Console.
+- LinkedIn company page created. Aamir wants it public but unannounced: no posts, shares, invites or profile
+  position. Bobby and Nikhil are not admins yet.
+
+### Still open
+- Google Business Profile: not set up yet.
+- The company profile PDF is unlinked from the site and still mentions Kerala; update it before linking it again.
+- Branch `site5-engineering` is merged. Branch `whatsapp-agent-number` (43523b0, no PR) swaps the site's WhatsApp
+  links to a placeholder for the planned WhatsApp lead agent; only needed if the agent gets a new number.
+  `scripts/set-whatsapp-number.sh` fills in the real one. The agent's code is not in this repo.
+- Marketing brief `marketing/product-marketing-durlin.md` is still v4 and doesn't reflect the new positioning.
+- Don't add "LLP" to the company name until the LLP is registered.
+
+### Rules for working here
+- This repo is public and `main` is live. Check the build passes and get Aamir's go-ahead before pushing site changes.
