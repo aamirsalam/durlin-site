@@ -31,6 +31,7 @@ for s in (48, 96, 192, 512):
     icon(s).save(f'{OUT}/icon-{s}.png')
 icon(180).save(f'{OUT}/apple-touch-icon.png')
 icon(512, fill_ratio=0.85).save(f'{OUT}/logo.png')
+icon(512, bg=None, fill_ratio=0.85).save(f'{OUT}/logo-transparent.png')  # email signatures
 icon(48).save(f'{OUT}/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
 
 def font(name, size): return ImageFont.truetype(F + f'archivo-{name}.ttf', size)

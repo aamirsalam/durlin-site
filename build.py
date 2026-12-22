@@ -62,6 +62,7 @@ for key, folder in sites.items():
 
 for f in ('brand/favicon.ico', 'brand/favicon.svg', 'brand/icon-48.png', 'brand/icon-96.png',
           'brand/icon-192.png', 'brand/icon-512.png', 'brand/apple-touch-icon.png', 'brand/logo.png',
+          'brand/logo-transparent.png',
           'brand/site.webmanifest', '404.html'):
     shutil.copy(f, 'dist')
 
