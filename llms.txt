@@ -1,0 +1,35 @@
+# Durlin
+
+> Durlin is a software and creative studio in Kochi, India. It builds and runs software that takes manual work out of a business: invoices, documents and reports, and the systems underneath.
+
+## What Durlin does
+- Process automation: Software that handles the repeat steps across your systems: it reads documents, updates records and drafts replies, then hands off to a person for approval.
+- Answers from your documents: Ask your manuals, contracts and records a question and get an answer that cites the page it came from. It runs in your cloud or on your own servers.
+- Reporting and dashboards: The figures you chase every week on one screen, updated on their own, with an assistant that answers questions from them.
+- Cloud and platform engineering: The infrastructure your business systems run on: releases, databases, security and cost.
+- Support and operations: We watch live applications, take L1 and L2 tickets and escalate to your developers with a clear report.
+- Apps and websites: Web and mobile apps built around how your team works.
+- Creative and media: Explainer videos and launch material for products and campaigns.
+
+## How Durlin works with clients
+- A pilot on one process, run next to how the work is done today
+- Engineers added to an existing build, migration or go-live
+- Monitoring and first and second line support after go-live
+
+## Products
+- Pulse BI: a dashboard for sales, margin, stock to reorder and money owed. It includes Ask Pulse, which answers questions from the business's own figures.
+- ClassHQ: attendance, students, fees and WhatsApp reminders for academies and coaching centres. In use at a dance academy.
+- Aisle: a WhatsApp assistant that answers customer questions from a business's own catalogue and policies.
+
+## Founders
+- Aamir Salam: platform engineering
+- Nikhil Kumar: software, data and AI
+- Bobby George: creative and media
+
+## Contact
+- Email: hello@durlin.app
+- WhatsApp: +91 99951 10466
+
+## Pages
+- [Home](https://durlin.app/): services, how we work, founders
+- [Products](https://durlin.app/products/): Pulse BI, ClassHQ and Aisle

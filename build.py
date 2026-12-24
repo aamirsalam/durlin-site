@@ -3,7 +3,7 @@
 site.json:
   "sites"    every site, each published at https://durlin.app/<key>/ (hidden from search)
   "home"     the key shown at https://durlin.app/
-  "products" the key that /products redirects to (the studio site's "Product details" link)
+  "products" the key also shown at https://durlin.app/products/, its public address
 
 To swap a site, point a key at another folder in "sites", or point "home" or "products"
 at another key, then push.
@@ -57,13 +57,18 @@ for folder in dict.fromkeys(sites.values()):
     build(folder)
 
 copy_site(sites[cfg['home']], 'dist', BASE)
+PRODUCTS = f'{BASE}products/'
+copy_site(sites[cfg['products']], 'dist/products', PRODUCTS)
 for key, folder in sites.items():
-    copy_site(folder, f'dist/{key}', f'{BASE}{key}/')
+    # The products key stays reachable at /<key>/ and names /products/ as the real address. Do not
+    # redirect it there: until Dec 2026 /products was a permanent redirect to /site6/, and browsers
+    # that remember it would loop.
+    copy_site(folder, f'dist/{key}', PRODUCTS if key == cfg['products'] else f'{BASE}{key}/')
 
 for f in ('brand/favicon.ico', 'brand/favicon.svg', 'brand/icon-48.png', 'brand/icon-96.png',
           'brand/icon-192.png', 'brand/icon-512.png', 'brand/apple-touch-icon.png', 'brand/logo.png',
           'brand/logo-transparent.png',
-          'brand/site.webmanifest', '404.html'):
+          'brand/site.webmanifest', '404.html', 'llms.txt'):
     shutil.copy(f, 'dist')
 
 # The /siteN copies are options to compare, so search engines index only the home page
@@ -75,7 +80,7 @@ headers += '\n/durlin-company-profile.pdf\n  X-Robots-Tag: noindex\n'
 headers += '\n/site.webmanifest\n  Content-Type: application/manifest+json\n'
 open('dist/_headers', 'w', encoding='utf-8').write(headers)
 
-redirects = [f'/products /{cfg["products"]}/ 301', f'/products/* /{cfg["products"]}/ 301']
+redirects = []  # Cloudflare adds the slash to /products itself
 for key, folder in sites.items():  # links shared before the switch to /siteN
     name = os.path.basename(folder)  # Cloudflare's /* needs at least one character, so the bare folder gets its own rule
     redirects += [f'/preview/{name} /{key}/ 301', f'/preview/{name}/ /{key}/ 301', f'/preview/{name}/* /{key}/ 301']
@@ -85,7 +90,7 @@ open('dist/_redirects', 'w').write('\n'.join(redirects) + '\n')
 open('dist/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
 open('dist/sitemap.xml', 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-    + ''.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>' for u in (BASE, f'{BASE}{cfg["products"]}/'))
+    + ''.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>' for u in (BASE, PRODUCTS))
     + '</urlset>\n')
-print('dist/ ready: / = ' + cfg['home'] + ', /products -> ' + cfg['products'] + ', '
+print('dist/ ready: / = ' + cfg['home'] + ', /products/ = ' + cfg['products'] + ', '
       + ', '.join(f'/{k} = {v}' for k, v in sites.items()))
