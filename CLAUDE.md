@@ -81,6 +81,9 @@ Where an older line above disagrees with this section, this section is newer (fo
 - 24 Dec: About paragraph with "Kochi, India" on the homepage (still no mention of Kerala), new titles and
   descriptions, schema with location and services, `llms.txt`, service copy no longer opens with AI. Products page
   served at `/products/` instead of `/site6/`.
+- 25 Dec: header switches to the Menu button at 64rem and below (it was cut off on tablets), tap targets at least 44px,
+  press feedback on links, Aisle demo keeps keyboard focus and can start again. "Contact" dropped from the desktop
+  header because "Talk to us" goes to the same place; it stays in the menu, since phones have no "Talk to us" button.
 
 ### Done outside the repo (21 Dec)
 - Google Search Console (Domain property) set up, sitemap submitted, indexing requested for `/` and `/products`.
